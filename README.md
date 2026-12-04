@@ -21,6 +21,7 @@ Bluetooth LE environmental sensor module.
 Calc/       Hand calculations (50 Ω CPWG, battery life, ...)
 Design/     Pin assignment, BOM draft, design decisions, layout checklist
 Docs/       Datasheets, Nordic reference layout, JLCPCB stack-up
+            Docs/Knowledge/: project knowledge base (Vietnamese), start here
 Hardware/   Altium project (schematic, PCB, libraries)
 Output/     Gerber, drill, BOM, pick & place, ERC/DRC reports
 Report/     Project report
