@@ -9,3 +9,5 @@
 | C9 | Murata GJM0335C1E2R0WB01 | (script thử link pim.murata.com) | |
 | C11 | Murata GRM0335C1HR30BA01 | (script thử link pim.murata.com) | |
 | C1, C12 | Murata GRM033R61A225KE47 | (script thử link pim.murata.com) | |
+
+> Trạng thái (04/12): chưa tải được L1 và C1/C12. Không chặn tiến độ: footprint lấy từ thư viện reference Nordic, thông số chính đã có trong `Docs/01_nRF54L15/.../nRF54L15_qgaa_4L_config1_bom.xlsx`.
