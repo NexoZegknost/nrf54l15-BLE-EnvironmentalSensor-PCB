@@ -31,13 +31,3 @@ Mục tiêu là để bạn (1) tự làm được từng bước mà không ph�
 | `Docs/01_nRF54L15/Reference_Layout_QFN52/` | Reference layout chính thức của Nordic (Altium), nền tảng của cụm RF |
 
 > **Quy ước:** Số chương/mục trong datasheet được ghi kèm để bạn tra lại. Những chỗ ghi **"(cần kiểm tra)"** là giá trị ước lượng hoặc phụ thuộc phiên bản phần mềm/năng lực nhà sản xuất tại thời điểm đặt hàng; hãy đối chiếu lại trước khi dùng.
-
-## Lộ trình đến hạn 12/12/2026
-
-| Ngày | Việc | Chương liên quan |
-|---|---|---|
-| 4–5/12 | Đọc chương 01–04, tạo project Altium, tạo thư viện | 01, 02, 03 |
-| 6–8/12 | Vẽ schematic, ERC sạch, review | 03, 07 |
-| 8–10/12 | Layout, DRC sạch, review RF | 04, 05, 07 |
-| 10/12 | Xuất Gerber/BOM/CPL, kiểm tra trên trình xem Gerber và trang báo giá JLCPCB | 06 |
-| 10–11/12 | Báo cáo và slide (dùng lại nội dung các chương) | tất cả |
