@@ -367,14 +367,116 @@ for i in range(int(H / step) + 1):
     stitch_via(X0 + 0.9, y); stitch_via(X0 + W - 0.9, y)
 print('stitching vias', len(stitch))
 
+# ------------------------------------------------------------ reference designators on the silkscreen
+# One size for every ref; each one goes to the nearest spot next to its part that clears all pads, courtyards,
+# other refs and the board edge. Refs that find no spot (dense Nordic block) are hidden on the silkscreen;
+# every footprint keeps a ${REFERENCE} on its fab layer for the assembly drawing.
+SILK_H, SILK_T = 0.7, 0.12
+def bbox_mm(box, grow=0.0):
+    return (box.GetLeft() / MM - grow, box.GetTop() / MM - grow, box.GetRight() / MM + grow, box.GetBottom() / MM + grow)
+def hits(a, c):
+    return a[0] < c[2] and c[0] < a[2] and a[1] < c[3] and c[1] < a[3]
+side_obst = {True: [], False: []}            # bottom? -> obstacle boxes
+for f in b.GetFootprints():
+    bot = f.IsFlipped()
+    for pd in f.Pads():
+        side_obst[bot].append(bbox_mm(pd.GetBoundingBox(), 0.15))
+        if pd.GetAttribute() in (pcbnew.PAD_ATTRIB_PTH, pcbnew.PAD_ATTRIB_NPTH):
+            side_obst[not bot].append(bbox_mm(pd.GetBoundingBox(), 0.15))
+    cy = f.GetCourtyard(pcbnew.B_CrtYd if bot else pcbnew.F_CrtYd)
+    if cy.OutlineCount():
+        side_obst[bot].append(bbox_mm(cy.BBox()) + (f.GetReference(),))
+for t in b.GetTracks():
+    if t.GetClass() == 'PCB_VIA':                # silk on top of a via hole is unreadable
+        for s_ in (True, False):
+            side_obst[s_].append(bbox_mm(t.GetBoundingBox(), 0.15))
+# silk outlines of the parts (already trimmed in the library by clean_lib_silk.py) and mask openings
+silk_layers = (pcbnew.F_SilkS, pcbnew.B_SilkS)
+crt = {}
+for f in b.GetFootprints():
+    c_ = f.GetCourtyard(pcbnew.B_CrtYd if f.IsFlipped() else pcbnew.F_CrtYd)
+    crt[f.GetReference()] = bbox_mm(c_.BBox()) if c_.OutlineCount() else None
+pad_boxes = {True: [], False: []}
+for f in b.GetFootprints():
+    for pd in f.Pads():
+        for s_ in (True, False):
+            if pd.IsOnLayer(pcbnew.B_Mask if s_ else pcbnew.F_Mask):
+                pad_boxes[s_].append(bbox_mm(pd.GetBoundingBox(), 0.15))
+via_boxes = [bbox_mm(t.GetBoundingBox(), 0.15) for t in b.GetTracks() if t.GetClass() == 'PCB_VIA']
+for f in b.GetFootprints():                  # what is left is an obstacle for the reference texts
+    for g in f.GraphicalItems():
+        if not isinstance(g, pcbnew.FP_TEXT) and g.GetLayer() in silk_layers:
+            side_obst[g.GetLayer() == pcbnew.B_SilkS].append(bbox_mm(g.GetBoundingBox(), 0.1))
+for s_ in (True, False):
+    side_obst[s_] += pad_boxes[s_]
+placed = []
+order = list(b.GetFootprints())
+def fp_area(f):
+    c_ = f.GetCourtyard(pcbnew.B_CrtYd if f.IsFlipped() else pcbnew.F_CrtYd)
+    bb = c_.BBox() if c_.OutlineCount() else f.GetBoundingBox(False, False)
+    return bb.GetWidth() * bb.GetHeight()
+order.sort(key=lambda f: (-fp_area(f), f.GetReference()))      # big parts pick their spot first
+for f in order:
+    bot = f.IsFlipped()
+    r = f.Reference()
+    r.SetTextSize(V(SILK_H, SILK_H)); r.SetTextThickness(mm(SILK_T)); r.SetKeepUpright(True); r.SetVisible(True)
+    r.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); r.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+    r.SetMirrored(bot); r.SetLayer(pcbnew.B_SilkS if bot else pcbnew.F_SilkS)
+    cy = f.GetCourtyard(pcbnew.B_CrtYd if bot else pcbnew.F_CrtYd)
+    body = bbox_mm(cy.BBox()) if cy.OutlineCount() else bbox_mm(f.GetBoundingBox(False, False))
+    cx, cyy = (body[0] + body[2]) / 2, (body[1] + body[3]) / 2
+    best = None
+    for ang in (0, 90):
+        r.SetTextAngleDegrees(ang)
+        r.SetPosition(V(0, 0)); tb = bbox_mm(r.GetBoundingBox()); tw, th = tb[2] - tb[0], tb[3] - tb[1]
+        cands = []
+        if (body[2] - body[0]) * (body[3] - body[1]) > 20:     # big part: the ref may sit on its own body
+            cands += [(cx + i * 0.5, cyy + j * 0.5) for i in range(-6, 7) for j in range(-6, 7)]
+        for k in range(-12, 13):
+            d = k * 0.25
+            cands += [((body[0] + body[2]) / 2 + d, body[1] - 0.2 - th / 2), ((body[0] + body[2]) / 2 + d, body[3] + 0.2 + th / 2),
+                      (body[0] - 0.2 - tw / 2, (body[1] + body[3]) / 2 + d), (body[2] + 0.2 + tw / 2, (body[1] + body[3]) / 2 + d)]
+        for (x, y) in cands:
+            box = (x - tw / 2, y - th / 2, x + tw / 2, y + th / 2)
+            if not (X0 + 0.4 <= box[0] and box[2] <= X0 + W - 0.4 and Y0 + 0.4 <= box[1] and box[3] <= Y0 + H - 0.4):
+                continue
+            if any(hits(box, o) for o in side_obst[bot] if o[4:] != (f.GetReference(),)) or any(hits(box, o) for o in placed if o[4] == bot):
+                continue
+            cost = math.dist((x, y), (cx, cyy)) + (0.3 if ang else 0)
+            if best is None or cost < best[0]:
+                best = (cost, ang, x, y, box)
+    if best is None or best[0] > 2.0 + max(body[2] - body[0], body[3] - body[1]) / 2:   # farther reads as another part's ref
+        r.SetVisible(False); print('silk ref hidden', f.GetReference()); continue
+    _, ang, x, y, box = best
+    r.SetTextAngleDegrees(ang); r.SetPosition(V(x, y))
+    placed.append(box + (bot,))
+
 # ------------------------------------------------------------ silkscreen
 def text(s, x, y, size=0.8, layer=pcbnew.F_SilkS, mirror=False):
     t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetPosition(V(x, y)); t.SetLayer(layer)
     t.SetTextSize(V(size, size)); t.SetTextThickness(mm(size * 0.15)); t.SetMirrored(mirror); b.Add(t)
-text('BLE EnvSensor', 108.0, 133.2, 0.8)
-text('nRF54L15 + BME280', 108.3, 134.2, 0.6)
+text('BLE EnvSensor', 108.0, 131.4, 0.8)
+text('nRF54L15 + BME280', 108.3, 132.6, 0.6)
 text('rev A  2026-12', 112.5, 101.0, 0.6, pcbnew.B_SilkS, True)
-text('CR2032', 112.5, 129.5, 1.0, pcbnew.B_SilkS, True)
+text('CR2032', 112.5, 125.0, 1.0, pcbnew.B_SilkS, True)
+
+# ------------------------------------------------------------ link footprints to schematic symbols
+# (path = sheet UUID / symbol UUID), so Update PCB from Schematic (F8) matches them instead of adding new ones
+for c in find(first(NET, 'components'), 'comp'):
+    ref = first(c, 'ref')[1]
+    fp = b.FindFootprintByReference(ref)
+    if fp is None:
+        print('MISSING footprint', ref); continue
+    sheet = first(first(c, 'sheetpath'), 'tstamps')[1]
+    fp.SetPath(pcbnew.KIID_PATH(sheet + first(c, 'tstamps')[1]))
+    for p in find(c, 'property'):
+        if first(p, 'name')[1] in ('Sheetname', 'Sheetfile'):
+            fp.SetProperty(first(p, 'name')[1], first(p, 'value')[1])
+    fp.SetValue(first(c, 'value')[1])
+    want = first(c, 'footprint')[1]
+    if fp.GetFPIDAsString() != want:
+        print('FPID differs', ref, fp.GetFPIDAsString(), '->', want)
+        fp.SetFPID(pcbnew.LIB_ID(*want.split(':', 1)))
 
 # ------------------------------------------------------------ fill, DRC, save
 save(b, OUT)
