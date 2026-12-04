@@ -14,7 +14,7 @@ L2,2.7nH,"RF inductor +-0.1nH",0201,Murata,LQP03HQ2N7B02,,1,Reference BOM - matc
 X1,32.768kHz,"XTAL 2012 9pF +-20ppm",XTAL_2012,TXC,9HT11-32.768KDZC-T,C2450167,1,Reference BOM (LCSC het hang - kiem tra thay the)
 X2,32MHz,"XTAL 2016 8pF +-10ppm/+-15ppm ESR 60R",XTAL_2016,Kyocera AVX,CX2016DB32000D0FLJCC,C1985268,1,Cung dong voi reference (CX2016DB32000D0WZRC1) - cung goi/CL/ESR; co tren LCSC
 ANT1,2.4GHz,"Chip antenna 1206",ANT_2450AT18A100,Johanson,2450AT18A100E,C89334,1,Datasheet Johanson
-"C20, L20, C21",TBD,"Matching antenna (vi tri chua: series-shunt-series)",0402,,,,3,Johanson eval: 1.0pF / 2.7nH / 3.9nH - tinh chinh sau
+"C20, L20, L21",TBD,"Matching antenna series-shunt-series: C20 1.0pF series / L20 2.7nH shunt / L21 3.9nH series",0402,,,,3,Johanson eval: 1.0pF / 2.7nH / 3.9nH - tinh chinh sau
 U2,BME280,"Sensor T/RH/P LGA-8 2.5x2.5",LGA-8_2.5x2.5,Bosch,BME280,,1,I2C addr 0x76
 "C22, C23",100nF,"Decoupling VDD/VDDIO BME280",0402,,,,2,Datasheet BME280
 "R1, R2",4.7k,"I2C pull-up",0402,,,,2,
