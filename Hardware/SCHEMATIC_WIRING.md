@@ -174,20 +174,23 @@ Thêm tham số cho J1: `DNP = Yes` (hoặc **Project → Variants** → J1 Not 
 
 ## 4. Bảng net tổng hợp (để kiểm tra sau khi vẽ)
 
+> Số chân tụ/cuộn trong khối Nordic theo đúng pad của layout Nordic (ví dụ C1 pad 1 = GND), nên một số tụ có chân 1 nối GND.
+> Bảng này khớp với `KiCad/tools/check_netlist.py`.
+
 | Net | Các chân trên net |
 |---|---|
-| `VDD` | U1.11, U1.23, U1.39, U1.51, U1.52, C3.1, C4.1, C7.1, C8.1, C10.1, U2.2, U2.6, U2.8, C22.1, C23.1, R1.1, R2.1, BT1.+, J1.1 |
-| `GND` | U1.48, U1.53, U1.35*, C1.2, C3.2, C4.2, C5.2, C7.2, C8.2, C9.2, C10.2, C11.2, C12.2, L20.2, U2.1, U2.5, U2.7, C22.2, C23.2, D1.K, BT1.−, J1.5, (X2 vỏ) |
+| `VDD` | U1.11, U1.23, U1.39, U1.51, U1.52, C3.2, C4.1, C7.1, C8.1, C10.1, U2.2, U2.6, U2.8, C22.1, C23.1, R1.1, R2.1, BT1.+, J1.1 |
+| `GND` | U1.48, U1.53, U1.35*, C1.1, C3.1, C4.2, C5.1, C6.1, C7.2, C8.2, C9.1, C10.2, C11.1, C12.1, L20.2, U2.1, U2.5, U2.7, C22.2, C23.2, D1.K, BT1.−, J1.5, X2.2, X2.4 (vỏ) |
 | `DCC` | U1.50, L1.1 |
-| `DECD` | U1.49, L1.2, C1.1, FB1.1 |
-| `DECA` | U1.47, U1.36, FB1.2, C12.1, C5.1 |
-| `XC1` / `XC2` | U1.37–X2.1 / U1.38–X2.2 |
-| `XL1` / `XL2` | U1.1–X1.1 / U1.2–X1.2 |
+| `DECD` | U1.49, L1.2, C1.2, FB1.1 |
+| `DECA` | U1.47, U1.36, FB1.2, C12.2, C5.2 |
+| `XC1` / `XC2` | U1.37–X2.1 / U1.38–X2.3 |
+| `XL1` / `XL2` | U1.1–X1.2 / U1.2–X1.1 |
 | `ANT` | U1.34, L2.1 |
-| `RF_N1` | L2.2, C6.1, L3.1 |
-| `VSS_PA` | U1.35, C6.2 (*cùng GND trên schematic, tách ở layout*) |
-| `RF_N2` | L3.2, C9.1, L4.1 |
-| `RF_50R` | L4.2, C11.1, C20.1 |
+| `RF_N1` | L2.2, C6.2, L3.1 |
+| `VSS_PA` | U1.35, C6.1 (*cùng GND trên schematic, layout theo đúng file Nordic*) |
+| `RF_N2` | L3.2, C9.2, L4.1 |
+| `RF_50R` | L4.2, C11.2, C20.1 |
 | `ANT_MATCH` | C20.2, L20.1, L21.1 |
 | `ANT_FEED` | L21.2, ANT1.1 |
 | `I2C_SCL` | U1.42, U2.4, R1.2 |
