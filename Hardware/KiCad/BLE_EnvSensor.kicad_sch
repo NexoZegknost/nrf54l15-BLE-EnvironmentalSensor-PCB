@@ -1,0 +1,99 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "25135912-0828-5c1b-b816-2a80b1925e89")
+  (paper "A4")
+  (title_block
+    (title "BLE Environmental Sensor (nRF54L15 + BME280)")
+    (date "2026-12-04")
+    (rev "A")
+    (company "CO2103 PCB class project"))
+  (lib_symbols)
+  (sheet
+    (at 50.8 76.2)
+    (size 50.8 25.4)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "75d2e93d-b187-55ef-9f43-ee936a8f017f")
+    (property "Sheetname" "MCU_RF"
+      (at 50.8 75.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "01_MCU_RF.kicad_sch"
+      (at 50.8 102.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "BLE_EnvSensor"
+        (path "/25135912-0828-5c1b-b816-2a80b1925e89"
+          (page "2")))))
+  (sheet
+    (at 114.3 76.2)
+    (size 50.8 25.4)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "82075940-e46a-5bf0-a157-d71fb48060ac")
+    (property "Sheetname" "Sensor"
+      (at 114.3 75.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "02_Sensor.kicad_sch"
+      (at 114.3 102.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "BLE_EnvSensor"
+        (path "/25135912-0828-5c1b-b816-2a80b1925e89"
+          (page "3")))))
+  (sheet
+    (at 177.8 76.2)
+    (size 50.8 25.4)
+    (fields_autoplaced)
+    (stroke
+      (width 0.1524)
+      (type solid))
+    (fill
+      (color 0 0 0 0))
+    (uuid "018ddbfb-d792-52d6-8eb7-14b32988d7d3")
+    (property "Sheetname" "Power_Debug"
+      (at 177.8 75.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left bottom)))
+    (property "Sheetfile" "03_Power_Debug.kicad_sch"
+      (at 177.8 102.19 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "BLE_EnvSensor"
+        (path "/25135912-0828-5c1b-b816-2a80b1925e89"
+          (page "4")))))
+  (text "Power: CR2032 -> VDD (3.0 V). Radio: nRF54L15 + Johanson 2450AT18A100 chip antenna. Sensor: BME280 on I2C (0x76)."
+    (at 50.8 127 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "fdda5526-39e9-500f-bdf6-1b28470b2f65"))
+  (sheet_instances
+    (path "/"
+      (page "1"))))
