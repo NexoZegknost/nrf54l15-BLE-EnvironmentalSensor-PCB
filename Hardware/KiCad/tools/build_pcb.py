@@ -458,7 +458,7 @@ def text(s, x, y, size=0.8, layer=pcbnew.F_SilkS, mirror=False):
 text('BLE EnvSensor', 108.0, 131.4, 0.8)
 text('nRF54L15 + BME280', 108.3, 132.6, 0.6)
 text('rev A  2026-12', 112.5, 101.0, 0.6, pcbnew.B_SilkS, True)
-text('CR2032', 112.5, 129.5, 1.0, pcbnew.B_SilkS, True)
+text('CR2032', 112.5, 125.0, 1.0, pcbnew.B_SilkS, True)
 
 # ------------------------------------------------------------ link footprints to schematic symbols
 # (path = sheet UUID / symbol UUID), so Update PCB from Schematic (F8) matches them instead of adding new ones
