@@ -1,0 +1,23 @@
+Designator,Value,Description,Footprint,Manufacturer,MPN,LCSC,Qty,Nguon/Ghi chu
+U1,nRF54L15-QGAA,BLE SoC QFN52 6x6,QFN-52,Nordic Semiconductor,nRF54L15-QGAA-R7,,1,Reference layout v1.0
+"C1, C12",2.2uF,"MLCC X6T 2.5V",0201,Murata,GRM033R61A225KE47,,2,Reference BOM
+C3,10uF,"MLCC X6S 6.3V",0402,,,,1,Reference BOM
+"C4, C7, C8, C10",100nF,"MLCC X7R",0201,,,,4,Reference BOM
+C5,2.2nF,"MLCC X7R 10V",0201,,,,1,Reference BOM
+C6,1.5pF,"NP0 +-0.05pF High Q",0201,Murata,GJM0335C1E1R5WB01,,1,Reference BOM - matching RF
+C9,2.0pF,"NP0 +-0.05pF",0201,Murata,GJM0335C1E2R0WB01,,1,Reference BOM - matching RF
+C11,0.3pF,"C0G +-0.1pF",0201,Murata,GRM0335C1HR30BA01,,1,Reference BOM - matching RF
+FB1,120R@100MHz,Ferrite bead 200mA,0201,Murata,BLM03AG121SN1D,,1,Reference BOM
+L1,4.7uH,"Inductor DC/DC 120mA",0603,TDK,MLZ1608M4R7WT000,,1,Reference BOM
+L2,2.7nH,"RF inductor +-0.1nH",0201,Murata,LQP03HQ2N7B02,,1,Reference BOM - matching RF
+"L3, L4",3.5nH,"RF inductor +-0.1nH",0201,Murata,LQP03HQ3N5B02,,2,Reference BOM - matching RF
+X1,32.768kHz,"XTAL 2012 9pF +-20ppm",XTAL_2012,TXC,9HT11-32.768KDZC-T,C2450167,1,Reference BOM (LCSC het hang - kiem tra thay the)
+X2,32MHz,"XTAL 2016 8pF +-10ppm/+-15ppm ESR 60R",XTAL_2016,Kyocera AVX,CX2016DB32000D0FLJCC,C1985268,1,Cung dong voi reference (CX2016DB32000D0WZRC1) - cung goi/CL/ESR; co tren LCSC
+ANT1,2.4GHz,"Chip antenna 1206",ANT_2450AT18A100,Johanson,2450AT18A100E,C89334,1,Datasheet Johanson
+"C20, L20, C21",TBD,"Matching antenna (vi tri chua: series-shunt-series)",0402,,,,3,Johanson eval: 1.0pF / 2.7nH / 3.9nH - tinh chinh sau
+U2,BME280,"Sensor T/RH/P LGA-8 2.5x2.5",LGA-8_2.5x2.5,Bosch,BME280,,1,I2C addr 0x76
+"C22, C23",100nF,"Decoupling VDD/VDDIO BME280",0402,,,,2,Datasheet BME280
+"R1, R2",4.7k,"I2C pull-up",0402,,,,2,
+BT1,CR2032,"Battery holder SMD",BS-CR2032-8,Lian Xin,BS-CR2032-8,C7498149,1,Kiem tra ton kho
+J1,TC2030-NL,"Tag-Connect footprint (DNP)",TC2030-IDC-NL,Tag-Connect,TC2030-IDC-NL,,1,Chi footprint - khong lap
+"D1, R3",LED/1k,"LED trang thai (tuy chon)",0402,,,,2,Tuy chon

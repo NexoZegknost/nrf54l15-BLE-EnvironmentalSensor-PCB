@@ -1,0 +1,54 @@
+Pin,Name,Type,Net (du kien),Ket noi,Ghi chu
+1,P1.00/XL1,Analog,XL1,X1 32.768 kHz,LFXO - dat thach anh sat chan
+2,P1.01/XL2,Analog,XL2,X1 32.768 kHz,LFXO
+3,P1.02/NFC1,GPIO,NC,-,Khong dung NFC
+4,P1.03/NFC2,GPIO (clock pin),NC,-,Du phong
+5,P1.04/AIN0,GPIO (clock pin),NC,-,Du phong
+6,P1.16,GPIO,NC,-,Du phong (chi co tren QFN52)
+7,P1.05/AIN1,GPIO,NC,-,Du phong
+8,P1.06/AIN2,GPIO,NC,-,Du phong
+9,P1.07/AIN3,GPIO,NC,-,Du phong
+10,P1.08/EXTREF,GPIO (clock pin),NC,-,Du phong
+11,VDD,Power,VDD_nRF,Tu decoupling,Theo reference layout
+12,P2.00,GPIO,NC,-,Du phong
+13,P2.01,GPIO (clock pin),NC,-,Du phong
+14,P2.02,GPIO,NC,-,Du phong
+15,P2.03,GPIO,NC,-,Du phong
+16,P2.04,GPIO,NC,-,Du phong
+17,P2.05,GPIO,NC,-,Du phong
+18,P2.06,GPIO (clock pin),NC,-,Du phong
+19,P2.07/SWO,GPIO,NC,-,Tuy chon: SWO
+20,P2.08,GPIO,NC,-,Du phong
+21,P2.09,GPIO,NC,-,Du phong
+22,P2.10,GPIO,NC,-,Du phong
+23,VDD,Power,VDD_nRF,Tu decoupling,
+24,P0.06,GPIO,NC,-,Du phong
+25,P0.00,GPIO,NC,-,Du phong
+26,P0.01,GPIO,NC,-,Du phong
+27,SWDIO,Debug,SWDIO,J1 TC2030,Co pull-up noi
+28,SWDCLK,Debug,SWDCLK,J1 TC2030,Co pull-down noi
+29,P0.02,GPIO,NC,-,Du phong
+30,P0.03,GPIO (clock pin),NC,-,Du phong
+31,P0.04,GPIO (clock pin),NC,-,Du phong
+32,P0.05,GPIO,NC,-,Du phong
+33,nRESET,Reset,nRESET,J1 TC2030,Co pull-up noi
+34,ANT,RF,RF_ANT,Mang matching Nordic -> 50 ohm -> antenna,Dat matching sat chan IC
+35,VSS_PA,Power,VSS_PA,Chi noi C6 tren lop TOP va pad giua (pin 53),Theo ghi chu reference layout
+36,DECRF,Power,DECRF,Noi DECA + tu decoupling,Theo reference layout
+37,XC1,Analog,XC1,X2 32 MHz,HFXO - dat thach anh sat chan
+38,XC2,Analog,XC2,X2 32 MHz,HFXO
+39,VDD,Power,VDD_nRF,Tu decoupling,
+40,P1.09,GPIO,NC,-,Du phong
+41,P1.10,GPIO,LED,D1 + R (tuy chon),LED bao trang thai
+42,P1.11,GPIO (clock pin),I2C_SCL,BME280 SCK + R pull-up,SCL bat buoc chan clock; dung TWIM2x (port P1)
+43,P1.12,GPIO (clock pin),I2C_SDA,BME280 SDI + R pull-up,SDA dat canh chan SCL
+44,P1.13,GPIO,NC,-,Du phong
+45,P1.14,GPIO,NC,-,Du phong
+46,P1.15,GPIO,NC,-,Du phong (chi co tren QFN52)
+47,DECA,Power,DECRF,Noi DECRF,
+48,VSS,Power,GND,GND,
+49,DECD,Power,DECD,Tu decoupling,
+50,DCC,Power,DCC,L1 4.7 uH -> DECD/VDD theo reference,DC/DC
+51,VDD,Power,VDD_nRF,Tu decoupling,
+52,VDD,Power,VDD_nRF,Tu decoupling,
+53,VSS (EP),Power,GND,Pad giua + via xuong GND,

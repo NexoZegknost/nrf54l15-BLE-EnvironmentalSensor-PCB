@@ -1,0 +1,21 @@
+# Altium Designer generated / temporary files
+History/
+__Previews/
+Project Logs for */
+Project Outputs for */
+*.SchDocPreview
+*.PcbDocPreview
+*.PrjPcbStructure.bak
+*.$$$
+*.~*
+*.LOG
+*.bak
+.~lock.*
+*.Dat
+*.htm
+!Docs/**/*.htm
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
