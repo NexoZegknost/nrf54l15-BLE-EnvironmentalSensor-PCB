@@ -376,6 +376,24 @@ text('nRF54L15 + BME280', 108.3, 134.2, 0.6)
 text('rev A  2026-12', 112.5, 101.0, 0.6, pcbnew.B_SilkS, True)
 text('CR2032', 112.5, 129.5, 1.0, pcbnew.B_SilkS, True)
 
+# ------------------------------------------------------------ link footprints to schematic symbols
+# (path = sheet UUID / symbol UUID), so Update PCB from Schematic (F8) matches them instead of adding new ones
+for c in find(first(NET, 'components'), 'comp'):
+    ref = first(c, 'ref')[1]
+    fp = b.FindFootprintByReference(ref)
+    if fp is None:
+        print('MISSING footprint', ref); continue
+    sheet = first(first(c, 'sheetpath'), 'tstamps')[1]
+    fp.SetPath(pcbnew.KIID_PATH(sheet + first(c, 'tstamps')[1]))
+    for p in find(c, 'property'):
+        if first(p, 'name')[1] in ('Sheetname', 'Sheetfile'):
+            fp.SetProperty(first(p, 'name')[1], first(p, 'value')[1])
+    fp.SetValue(first(c, 'value')[1])
+    want = first(c, 'footprint')[1]
+    if fp.GetFPIDAsString() != want:
+        print('FPID differs', ref, fp.GetFPIDAsString(), '->', want)
+        fp.SetFPID(pcbnew.LIB_ID(*want.split(':', 1)))
+
 # ------------------------------------------------------------ fill, DRC, save
 save(b, OUT)
 print('saved', os.path.abspath(OUT))
