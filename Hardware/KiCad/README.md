@@ -30,6 +30,13 @@ File được sinh bằng script (`tools/gen_schematic.py`) theo định dạng 
 Net nối giữa các sheet bằng **global label** (`I2C_SCL`, `I2C_SDA`, `LED`, `SWDIO`, `SWDCLK`, `NRESET`, `SWO`)
 và power symbol `VDD`/`GND`.
 
+## Thư viện project
+
+Ngoài nRF54L15, project giữ bản sao của `Crystal_GND24`, `LED`, `Battery_Cell`, `BME280` trong `BLE_EnvSensor.kicad_sym`
+để ERC không báo "symbol doesn't match library" khi mở bằng phiên bản KiCad khác. Trong bản sao BME280, chân SDO
+đặt kiểu *passive* (ở chế độ I2C nó chỉ là chân chọn địa chỉ nối GND), tránh cảnh báo bidirectional nối power output.
+Chân nRESET/SWDCLK của nRF54L15 đặt kiểu *bidirectional* (có pull nội, J1 là DNP nên không có nguồn kéo ngoài).
+
 ## Đã kiểm tra
 
 - Xuất netlist bằng `kicad-cli` và so với bảng net ở mục 4 của `SCHEMATIC_WIRING.md`:
@@ -38,9 +45,9 @@ và power symbol `VDD`/`GND`.
 
 ## Việc còn lại
 
-- [ ] **Footprint BT1** (`BLE_EnvSensor:BatteryHolder_LianXin_BS-CR2032-8`) chưa có: vẽ theo
-  `Docs/05_Power_CR2032/BS-CR2032-8_LianXin_C7498149.pdf`, hoặc tải từ LCSC/EasyEDA (C7498149) bằng
-  `easyeda2kicad`. Đến lúc đó PCB Editor sẽ báo thiếu footprint cho BT1.
+- [x] **Footprint BT1** (`BLE_EnvSensor:BatteryHolder_LianXin_BS-CR2032-8`) đã vẽ theo bản vẽ trong
+  `Docs/05_Power_CR2032/BS-CR2032-8_LianXin_C7498149.pdf`. Cực tính suy ra từ bản vẽ (pad 1 = +, tab rộng 2,8 mm;
+  pad 2 = −, tab hẹp 1,8 mm). **Cần đối chiếu** với footprint LCSC/EasyEDA của C7498149 trước khi đặt mạch.
 - [ ] Kiểm tra lại footprint QFN52 với file PCB Nordic (`Docs/01_nRF54L15/.../nRF54L15_qgaa_4L_config1.PcbDoc`)
   trước khi layout, đặc biệt kích thước pad và via trong pad giữa.
 - [ ] Layout 4 lớp theo `Design/04_Layout_Checklist.md` (stackup JLC04161H-1080).

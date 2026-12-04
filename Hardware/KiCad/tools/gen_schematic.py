@@ -75,7 +75,7 @@ NRF_LEFT = [('51', 'VDD', 'power_in'), ('52', 'VDD', 'power_in'), ('11', 'VDD', 
             ('36', 'DECRF', 'passive'), None,
             ('37', 'XC1', 'passive'), ('38', 'XC2', 'passive'), None,
             ('34', 'ANT', 'passive'), ('35', 'VSS_PA', 'passive'), None,
-            ('33', 'nRESET', 'input'), ('27', 'SWDIO', 'bidirectional'), ('28', 'SWDCLK', 'input'), None,
+            ('33', 'nRESET', 'bidirectional'), ('27', 'SWDIO', 'bidirectional'), ('28', 'SWDCLK', 'bidirectional'), None,
             ('48', 'VSS', 'power_in'), ('53', 'VSS_EP', 'power_in')]
 NRF_RIGHT = ([(n, f'P0.0{i}', 'bidirectional') for i, n in enumerate(['25', '26', '29', '30', '31', '32', '24'])]
              + [None]
@@ -116,6 +116,26 @@ def make_nrf_symbol():
             [S('symbol'), name + '_1_1'] + pins]
 
 CUSTOM = {'nRF54L15-QGAA': make_nrf_symbol()}
+
+# Project copies of stock symbols, so ERC does not depend on the KiCad version's Device/Sensor library.
+def project_copy(nick, name, pin_types=None, props=None):
+    sym = lib_symbol(nick, name)
+    for sub in find(sym, 'symbol'):
+        for p in find(sub, 'pin'):
+            num = first(p, 'number')[1]
+            if pin_types and num in pin_types:
+                p[1] = S(pin_types[num])
+    for k, v in (props or {}).items():
+        for pp in find(sym, 'property'):
+            if pp[1] == k:
+                pp[2] = v
+    CUSTOM[name] = sym
+
+project_copy('Device', 'Crystal_GND24')
+project_copy('Device', 'LED')
+project_copy('Device', 'Battery_Cell', props={'Footprint': 'BLE_EnvSensor:BatteryHolder_LianXin_BS-CR2032-8'})
+# SDO is only an address strap in I2C mode (tied to GND): passive avoids a bidirectional/power-output warning
+project_copy('Sensor', 'BME280', pin_types={'5': 'passive'})
 
 def get_symbol(lib_id):
     nick, name = lib_id.split(':')
@@ -350,7 +370,7 @@ s1.place('Device:C', 'C12', '2.2uF', (160.02, 50.8), fp=C0201, fields=flds('Mura
 s1.place('Device:C', 'C5', '2.2nF', (172.72, 50.8), fp=C0201, conn={'1': ('L', 'DECA'), '2': 'GND'})
 # Crystals
 s1.text((200, 30), 'Crystals (load caps internal, INTCAP: CL 8 pF X2 / 9 pF X1)', 1.5)
-X2 = s1.place('Device:Crystal_GND24', 'X2', '32MHz', (215.9, 50.8), tb=True, fp='Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm',
+X2 = s1.place('BLE_EnvSensor:Crystal_GND24', 'X2', '32MHz', (215.9, 50.8), tb=True, fp='Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm',
               fields=flds('Kyocera AVX', 'CX2016DB32000D0FLJCC', 'C1985268'),
               conn={'1': ('L', 'XC1'), '3': ('L', 'XC2'), '2': 'GND', '4': 'GND'})
 s1.place('Device:Crystal', 'X1', '32.768kHz', (248.92, 50.8), tb=True, fp='Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm',
@@ -402,7 +422,7 @@ s1.text((215, 175), 'C20/L20/L21: Johanson eval-board values, tune with a VNA. A
 
 # ================================================================ Sheet 2: sensor + LED
 s2 = Sheet('02_Sensor.kicad_sch', 'BME280 environmental sensor (I2C) and status LED'); s2.project = P
-U2 = s2.place('Sensor:BME280', 'U2', 'BME280', (101.6, 101.6),
+U2 = s2.place('BLE_EnvSensor:BME280', 'U2', 'BME280', (101.6, 101.6),
               fp='Package_LGA:Bosch_LGA-8_2.5x2.5mm_P0.65mm_ClockwisePinNumbering',
               fpos=((-10.16, -19.05), (-10.16, -16.51)), fields=flds('Bosch', 'BME280'),
               conn={'1': 'GND', '7': 'GND', '6': 'VDD', '8': 'VDD', '2': 'VDD', '5': 'GND',
@@ -414,14 +434,14 @@ s2.place('Device:R', 'R1', '4.7k', (152.4, 88.9), fp=R0402, conn={'1': 'VDD', '2
 s2.place('Device:R', 'R2', '4.7k', (165.1, 88.9), fp=R0402, conn={'1': 'VDD', '2': ('G', 'I2C_SDA')})
 s2.text((70, 142), 'BME280 I2C address 0x76 (SDO = GND). CSB = VDDIO selects I2C. SCL on P1.11 (clock pin, TWIM2x), SDA on P1.12.')
 R3 = s2.place('Device:R', 'R3', '1k', (68.58, 165.1), rot=90, fp=R0402, conn={'1': ('G', 'LED')})
-D1 = s2.place('Device:LED', 'D1', 'LED', (88.9, 165.1), rot=180, tb=True, fp='LED_SMD:LED_0402_1005Metric',
+D1 = s2.place('BLE_EnvSensor:LED', 'D1', 'LED', (88.9, 165.1), rot=180, tb=True, fp='LED_SMD:LED_0402_1005Metric',
               conn={'1': 'GND'})
 s2.wire(s2.pin(R3, '2'), s2.pin(D1, '2'))
 s2.text((55, 175), 'Status LED on P1.10: I = (3.0 - 1.9) V / 1 k = about 1 mA')
 
 # ================================================================ Sheet 3: power + debug
 s3 = Sheet('03_Power_Debug.kicad_sch', 'CR2032 supply and Tag-Connect SWD'); s3.project = P
-BT1 = s3.place('Device:Battery_Cell', 'BT1', 'CR2032', (76.2, 101.6),
+BT1 = s3.place('BLE_EnvSensor:Battery_Cell', 'BT1', 'CR2032', (76.2, 101.6),
                fp='BLE_EnvSensor:BatteryHolder_LianXin_BS-CR2032-8', fields=flds('Lian Xin', 'BS-CR2032-8', 'C7498149'),
                conn={'1': 'VDD', '2': 'GND'})
 s3.text((55, 125), 'CR2032 3.0 V straight to VDD (nRF54L15 1.8-3.6 V, BME280 1.71-3.6 V). No regulator.')
