@@ -79,7 +79,9 @@ Chỉ còn 12 thông báo `lib_footprint_issues` do môi trường không có b�
 4. **Đế pin BT1**: đối chiếu cực tính và vị trí 2 chốt định vị với footprint EasyEDA của LCSC C7498149.
 5. **Trở kháng**: nhập stackup vào JLCPCB Impedance Calculator (CPWG, W 0,12 / gap 0,15, lớp tham chiếu In1) để xác nhận ~50 Ω.
 6. **Match anten** C20/L20/L21 lấy theo eval board Johanson; giá trị thật cần chỉnh bằng VNA sau khi có mạch.
-7. Silkscreen trong khối Nordic dày và chữ nhỏ, có thể chỉnh tay hoặc ẩn bớt ref trước khi đặt mạch.
+7. Silkscreen: mọi ref cùng cỡ 0,7 mm, đặt sát linh kiện, không đè pad, via hay ref khác (DRC `silk_overlap`,
+   `silk_over_copper` = 0). Các tụ/cuộn 0201 trong khối Nordic và mạch match anten không đủ chỗ nên ẩn ref trên
+   silkscreen. Ref của chúng vẫn nằm trên lớp F.Fab: bật lớp F.Fab trong KiCad hoặc in bản vẽ lắp ráp để tra vị trí.
 8. Khi đặt JLC: upload `fab/BLE_EnvSensor_gerber_JLC.zip`, chọn 4 layers, stackup **JLC04161H-1080**, 1,6 mm,
    bật *Impedance control*.
 
@@ -87,6 +89,7 @@ Chỉ còn 12 thông báo `lib_footprint_issues` do môi trường không có b�
 
 ```bash
 cd Hardware/KiCad/tools
+/usr/bin/python3 clean_lib_silk.py # (một lần) dọn silk các footprint lấy từ Nordic
 /usr/bin/python3 build_pcb.py      # dựng board từ netlist.net + layout Nordic (tools/nordic_ref.kicad_pcb)
 /usr/bin/python3 finish_pcb.py     # đổ đồng + chạy DRC -> ../drc_report.txt
 ```

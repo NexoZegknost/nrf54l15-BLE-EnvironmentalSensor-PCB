@@ -1,43 +1,43 @@
 ** Drc report for /home/user/repo2/Hardware/KiCad/BLE_EnvSensor.kicad_pcb **
-** Created on 2026-12-04 05:54:21 **
+** Created on 2026-12-04 05:59:44 **
 
 ** Found 12 DRC violations **
-[lib_footprint_issues]: The current configuration does not include the library 'Connector'.
-    Local override; Severity: warning
-    @(122.3000 mm, 115.6000 mm): Footprint J1
-[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
-    Local override; Severity: warning
-    @(122.5000 mm, 109.2500 mm): Footprint C20
-[lib_footprint_issues]: The current configuration does not include the library 'Inductor_SMD'.
-    Local override; Severity: warning
-    @(121.0500 mm, 108.2800 mm): Footprint L20
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
-    Local override; Severity: warning
-    @(104.3000 mm, 111.5000 mm): Footprint R3
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
-    Local override; Severity: warning
-    @(105.0000 mm, 118.7500 mm): Footprint R1
-[lib_footprint_issues]: The current configuration does not include the library 'Package_LGA'.
-    Local override; Severity: warning
-    @(103.3000 mm, 116.2950 mm): Footprint U2
-[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
-    Local override; Severity: warning
-    @(102.2750 mm, 113.9000 mm): Footprint C22
-[lib_footprint_issues]: The current configuration does not include the library 'LED_SMD'.
-    Local override; Severity: warning
-    @(102.4000 mm, 111.5000 mm): Footprint D1
-[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
-    Local override; Severity: warning
-    @(105.0000 mm, 120.9000 mm): Footprint R2
-[lib_footprint_issues]: The current configuration does not include the library 'RF_Antenna'.
-    Local override; Severity: warning
-    @(122.5000 mm, 103.0000 mm): Footprint ANT1
 [lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
     Local override; Severity: warning
     @(101.2000 mm, 117.0000 mm): Footprint C23
 [lib_footprint_issues]: The current configuration does not include the library 'Inductor_SMD'.
     Local override; Severity: warning
     @(122.5000 mm, 107.3000 mm): Footprint L21
+[lib_footprint_issues]: The current configuration does not include the library 'Inductor_SMD'.
+    Local override; Severity: warning
+    @(121.0500 mm, 108.2800 mm): Footprint L20
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(102.2750 mm, 113.9000 mm): Footprint C22
+[lib_footprint_issues]: The current configuration does not include the library 'Connector'.
+    Local override; Severity: warning
+    @(122.3000 mm, 115.6000 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(104.3000 mm, 111.5000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(105.0000 mm, 120.9000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the library 'LED_SMD'.
+    Local override; Severity: warning
+    @(102.4000 mm, 111.5000 mm): Footprint D1
+[lib_footprint_issues]: The current configuration does not include the library 'Resistor_SMD'.
+    Local override; Severity: warning
+    @(105.0000 mm, 118.7500 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the library 'Capacitor_SMD'.
+    Local override; Severity: warning
+    @(122.5000 mm, 109.2500 mm): Footprint C20
+[lib_footprint_issues]: The current configuration does not include the library 'Package_LGA'.
+    Local override; Severity: warning
+    @(103.3000 mm, 116.2950 mm): Footprint U2
+[lib_footprint_issues]: The current configuration does not include the library 'RF_Antenna'.
+    Local override; Severity: warning
+    @(122.5000 mm, 103.0000 mm): Footprint ANT1
 
 ** Found 0 unconnected pads **
 
