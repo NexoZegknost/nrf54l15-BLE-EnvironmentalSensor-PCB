@@ -192,7 +192,7 @@
             (effects
               (font
                 (size 1.27 1.27)))))
-        (pin input line
+        (pin bidirectional line
           (at -17.78 2.54 0)
           (length 2.54)
           (name "nRESET"
@@ -214,7 +214,7 @@
             (effects
               (font
                 (size 1.27 1.27)))))
-        (pin input line
+        (pin bidirectional line
           (at -17.78 -2.54 0)
           (length 2.54)
           (name "SWDCLK"
@@ -1053,7 +1053,7 @@
             (effects
               (font
                 (size 1.27 1.27)))))))
-    (symbol "Device:Crystal_GND24"
+    (symbol "BLE_EnvSensor:Crystal_GND24"
       (pin_names
         (offset 1.016) hide)
       (in_bom yes)
@@ -3414,7 +3414,7 @@
       (justify left bottom))
     (uuid "e2243f78-a638-5c1e-8003-b573c46bcfa9"))
   (symbol
-    (lib_id "Device:Crystal_GND24")
+    (lib_id "BLE_EnvSensor:Crystal_GND24")
     (at 215.9 50.8 0)
     (unit 1)
     (in_bom yes)

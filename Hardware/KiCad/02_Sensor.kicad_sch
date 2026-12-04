@@ -9,7 +9,7 @@
     (rev "A")
     (company "CO2103 PCB class project"))
   (lib_symbols
-    (symbol "Sensor:BME280"
+    (symbol "BLE_EnvSensor:BME280"
       (in_bom yes)
       (on_board yes)
       (property "Reference" "U"
@@ -101,7 +101,7 @@
             (effects
               (font
                 (size 1.27 1.27)))))
-        (pin bidirectional line
+        (pin passive line
           (at 15.24 7.62 180)
           (length 5.08)
           (name "SDO"
@@ -441,7 +441,7 @@
             (effects
               (font
                 (size 1.27 1.27)))))))
-    (symbol "Device:LED"
+    (symbol "BLE_EnvSensor:LED"
       (pin_numbers hide)
       (pin_names
         (offset 1.016) hide)
@@ -560,7 +560,7 @@
               (font
                 (size 1.27 1.27))))))))
   (symbol
-    (lib_id "Sensor:BME280")
+    (lib_id "BLE_EnvSensor:BME280")
     (at 101.6 101.6 0)
     (unit 1)
     (in_bom yes)
@@ -1454,7 +1454,7 @@
         (font
           (size 1.27 1.27)) hide)))
   (symbol
-    (lib_id "Device:LED")
+    (lib_id "BLE_EnvSensor:LED")
     (at 88.9 165.1 180)
     (unit 1)
     (in_bom yes)

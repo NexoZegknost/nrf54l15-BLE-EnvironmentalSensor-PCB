@@ -9,7 +9,7 @@
     (rev "A")
     (company "CO2103 PCB class project"))
   (lib_symbols
-    (symbol "Device:Battery_Cell"
+    (symbol "BLE_EnvSensor:Battery_Cell"
       (pin_numbers hide)
       (pin_names
         (offset 0) hide)
@@ -27,7 +27,7 @@
           (font
             (size 1.27 1.27))
           (justify left)))
-      (property "Footprint" ""
+      (property "Footprint" "BLE_EnvSensor:BatteryHolder_LianXin_BS-CR2032-8"
         (at 0 1.524 90)
         (effects
           (font
@@ -442,7 +442,7 @@
           (fill
             (type background))))))
   (symbol
-    (lib_id "Device:Battery_Cell")
+    (lib_id "BLE_EnvSensor:Battery_Cell")
     (at 76.2 101.6 0)
     (unit 1)
     (in_bom yes)
