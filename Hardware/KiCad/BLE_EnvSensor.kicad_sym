@@ -16,7 +16,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "BLE_EnvSensor:Nordic_QFN-52-1EP_6x6mm_P0.4mm_EP4.7x4.7mm"
+    (property "Footprint" "BLE_EnvSensor:QFN53P40_600x600x90L35x20T470N"
       (at 0 0 0)
       (effects
         (font

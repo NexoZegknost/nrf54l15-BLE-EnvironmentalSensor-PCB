@@ -24,7 +24,7 @@
           (font
             (size 1.27 1.27))
           (justify left)))
-      (property "Footprint" "BLE_EnvSensor:Nordic_QFN-52-1EP_6x6mm_P0.4mm_EP4.7x4.7mm"
+      (property "Footprint" "BLE_EnvSensor:QFN53P40_600x600x90L35x20T470N"
         (at 0 0 0)
         (effects
           (font
@@ -1502,7 +1502,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "BLE_EnvSensor:Nordic_QFN-52-1EP_6x6mm_P0.4mm_EP4.7x4.7mm"
+    (property "Footprint" "BLE_EnvSensor:QFN53P40_600x600x90L35x20T470N"
       (at 160.02 160.02 0)
       (effects
         (font
@@ -2297,7 +2297,7 @@
     (uuid "4c01b0c9-7241-5f01-b812-b317a6357f11"))
   (symbol
     (lib_id "Device:C")
-    (at 25.4 50.8 0)
+    (at 25.4 50.8 180)
     (unit 1)
     (in_bom yes)
     (on_board yes)
@@ -2315,7 +2315,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+    (property "Footprint" "BLE_EnvSensor:CAPC1005X04L"
       (at 25.4 50.8 0)
       (effects
         (font
@@ -2336,55 +2336,12 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 25.4 46.99)
-      (xy 25.4 44.45))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "d6745cb4-1a80-5800-b0bb-5ee5ae78e7d3"))
-  (symbol
-    (lib_id "power:VDD")
-    (at 25.4 44.45 0)
-    (unit 1)
-    (in_bom no)
-    (on_board no)
-    (dnp no)
-    (uuid "60a69f69-4040-5a57-ba75-8b7454c58648")
-    (property "Reference" "#PWR004"
-      (at 25.4 44.45 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Value" "VDD"
-      (at 25.4 40.64 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" ""
-      (at 25.4 44.45 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (property "Datasheet" ""
-      (at 25.4 44.45 0)
-      (effects
-        (font
-          (size 1.27 1.27)) hide))
-    (pin "1"
-      (uuid "9619fad1-072a-5699-a81d-38a77314268a"))
-    (instances
-      (project "BLE_EnvSensor"
-        (path "/25135912-0828-5c1b-b816-2a80b1925e89/75d2e93d-b187-55ef-9f43-ee936a8f017f"
-          (reference "#PWR004")
-          (unit 1)))))
-  (wire
-    (pts
       (xy 25.4 54.61)
       (xy 25.4 57.15))
     (stroke
       (width 0)
       (type default))
-    (uuid "5cc3f47b-f8c3-521f-ad4e-18c68eda97a1"))
+    (uuid "d6745cb4-1a80-5800-b0bb-5ee5ae78e7d3"))
   (symbol
     (lib_id "power:GND")
     (at 25.4 57.15 0)
@@ -2392,8 +2349,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid "f7839cf3-336a-55a9-888c-3c2cedec2477")
-    (property "Reference" "#PWR005"
+    (uuid "60a69f69-4040-5a57-ba75-8b7454c58648")
+    (property "Reference" "#PWR004"
       (at 25.4 57.15 0)
       (effects
         (font
@@ -2410,6 +2367,49 @@
           (size 1.27 1.27)) hide))
     (property "Datasheet" ""
       (at 25.4 57.15 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9619fad1-072a-5699-a81d-38a77314268a"))
+    (instances
+      (project "BLE_EnvSensor"
+        (path "/25135912-0828-5c1b-b816-2a80b1925e89/75d2e93d-b187-55ef-9f43-ee936a8f017f"
+          (reference "#PWR004")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 25.4 46.99)
+      (xy 25.4 44.45))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "5cc3f47b-f8c3-521f-ad4e-18c68eda97a1"))
+  (symbol
+    (lib_id "power:VDD")
+    (at 25.4 44.45 0)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "f7839cf3-336a-55a9-888c-3c2cedec2477")
+    (property "Reference" "#PWR005"
+      (at 25.4 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "VDD"
+      (at 25.4 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 25.4 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 25.4 44.45 0)
       (effects
         (font
           (size 1.27 1.27)) hide))
@@ -2440,7 +2440,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:CAPC0603X03L_C"
       (at 38.1 50.8 0)
       (effects
         (font
@@ -2565,7 +2565,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:CAPC0603X03L_C"
       (at 50.8 50.8 0)
       (effects
         (font
@@ -2690,7 +2690,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:CAPC0603X03L_C"
       (at 63.5 50.8 0)
       (effects
         (font
@@ -2815,7 +2815,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:CAPC0603X03L_C"
       (at 76.2 50.8 0)
       (effects
         (font
@@ -2952,7 +2952,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Inductor_SMD:L_0603_1608Metric"
+    (property "Footprint" "BLE_EnvSensor:INDC1608X06L"
       (at 106.68 45.72 0)
       (effects
         (font
@@ -3015,7 +3015,7 @@
     (uuid "4fe5889b-c00e-5fdf-8e56-a86af9e9136a"))
   (symbol
     (lib_id "Device:C")
-    (at 127 50.8 0)
+    (at 127 50.8 180)
     (unit 1)
     (in_bom yes)
     (on_board yes)
@@ -3033,7 +3033,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:CAPC0603X03L_C"
       (at 127 50.8 0)
       (effects
         (font
@@ -3064,28 +3064,12 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 127 46.99)
-      (xy 127 44.45))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "313c7380-c9d9-5002-89be-6da8ee5a14f3"))
-  (label "DECD"
-    (at 127 44.45 90)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "54459d18-d56c-5d2b-9102-1186888bb2d8"))
-  (wire
-    (pts
       (xy 127 54.61)
       (xy 127 57.15))
     (stroke
       (width 0)
       (type default))
-    (uuid "15515fd3-071f-5034-b812-59c5ca54414d"))
+    (uuid "313c7380-c9d9-5002-89be-6da8ee5a14f3"))
   (symbol
     (lib_id "power:GND")
     (at 127 57.15 0)
@@ -3121,6 +3105,22 @@
         (path "/25135912-0828-5c1b-b816-2a80b1925e89/75d2e93d-b187-55ef-9f43-ee936a8f017f"
           (reference "#PWR014")
           (unit 1)))))
+  (wire
+    (pts
+      (xy 127 46.99)
+      (xy 127 44.45))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "15515fd3-071f-5034-b812-59c5ca54414d"))
+  (label "DECD"
+    (at 127 44.45 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "54459d18-d56c-5d2b-9102-1186888bb2d8"))
   (symbol
     (lib_id "Device:FerriteBead_Small")
     (at 142.24 45.72 90)
@@ -3139,7 +3139,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Inductor_SMD:L_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:INDC0603X03L_C"
       (at 142.24 45.72 0)
       (effects
         (font
@@ -3202,7 +3202,7 @@
     (uuid "d4314a19-a3e0-5897-b115-9442a4227d89"))
   (symbol
     (lib_id "Device:C")
-    (at 160.02 50.8 0)
+    (at 160.02 50.8 180)
     (unit 1)
     (in_bom yes)
     (on_board yes)
@@ -3220,7 +3220,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:CAPC0603X03L_C"
       (at 160.02 50.8 0)
       (effects
         (font
@@ -3251,28 +3251,12 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 160.02 46.99)
-      (xy 160.02 44.45))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "c4698854-bc3a-5477-81b0-49c92558210e"))
-  (label "DECA"
-    (at 160.02 44.45 90)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "082912fe-9dca-5f83-b59a-75463ab0c694"))
-  (wire
-    (pts
       (xy 160.02 54.61)
       (xy 160.02 57.15))
     (stroke
       (width 0)
       (type default))
-    (uuid "6632373b-c2fe-566f-bd52-603163d482ce"))
+    (uuid "c4698854-bc3a-5477-81b0-49c92558210e"))
   (symbol
     (lib_id "power:GND")
     (at 160.02 57.15 0)
@@ -3308,9 +3292,25 @@
         (path "/25135912-0828-5c1b-b816-2a80b1925e89/75d2e93d-b187-55ef-9f43-ee936a8f017f"
           (reference "#PWR015")
           (unit 1)))))
+  (wire
+    (pts
+      (xy 160.02 46.99)
+      (xy 160.02 44.45))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6632373b-c2fe-566f-bd52-603163d482ce"))
+  (label "DECA"
+    (at 160.02 44.45 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "082912fe-9dca-5f83-b59a-75463ab0c694"))
   (symbol
     (lib_id "Device:C")
-    (at 172.72 50.8 0)
+    (at 172.72 50.8 180)
     (unit 1)
     (in_bom yes)
     (on_board yes)
@@ -3328,7 +3328,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:CAPC0603X03L_C"
       (at 172.72 50.8 0)
       (effects
         (font
@@ -3349,28 +3349,12 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 172.72 46.99)
-      (xy 172.72 44.45))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "a73ce431-ecf8-551d-b149-1e63d9f1be17"))
-  (label "DECA"
-    (at 172.72 44.45 90)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify left bottom))
-    (uuid "0d0f7bcc-4fa3-5a86-8bb9-a4c33aecf50d"))
-  (wire
-    (pts
       (xy 172.72 54.61)
       (xy 172.72 57.15))
     (stroke
       (width 0)
       (type default))
-    (uuid "7d7d4bad-2518-5f77-9ca7-0c0a30930de3"))
+    (uuid "a73ce431-ecf8-551d-b149-1e63d9f1be17"))
   (symbol
     (lib_id "power:GND")
     (at 172.72 57.15 0)
@@ -3406,6 +3390,22 @@
         (path "/25135912-0828-5c1b-b816-2a80b1925e89/75d2e93d-b187-55ef-9f43-ee936a8f017f"
           (reference "#PWR016")
           (unit 1)))))
+  (wire
+    (pts
+      (xy 172.72 46.99)
+      (xy 172.72 44.45))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7d7d4bad-2518-5f77-9ca7-0c0a30930de3"))
+  (label "DECA"
+    (at 172.72 44.45 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid "0d0f7bcc-4fa3-5a86-8bb9-a4c33aecf50d"))
   (text "Crystals (load caps internal, INTCAP: CL 8 pF X2 / 9 pF X1)"
     (at 200 30 0)
     (effects
@@ -3431,7 +3431,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm"
+    (property "Footprint" "BLE_EnvSensor:BT-XTAL_2016"
       (at 215.9 50.8 0)
       (effects
         (font
@@ -3589,7 +3589,7 @@
           (unit 1)))))
   (symbol
     (lib_id "Device:Crystal")
-    (at 248.92 50.8 0)
+    (at 248.92 50.8 180)
     (unit 1)
     (in_bom yes)
     (on_board yes)
@@ -3605,7 +3605,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm"
+    (property "Footprint" "BLE_EnvSensor:XTAL_2012"
       (at 248.92 50.8 0)
       (effects
         (font
@@ -3641,28 +3641,12 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 245.11 50.8)
-      (xy 242.57 50.8))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid "a3b6c90f-d994-5919-9fdf-243fd63e6ef0"))
-  (label "XL1"
-    (at 242.57 50.8 180)
-    (fields_autoplaced)
-    (effects
-      (font
-        (size 1.27 1.27))
-      (justify right bottom))
-    (uuid "7c366936-7187-5f8e-bcde-182550f41386"))
-  (wire
-    (pts
       (xy 252.73 50.8)
       (xy 255.27 50.8))
     (stroke
       (width 0)
       (type default))
-    (uuid "480bc840-f4b7-52da-9b77-115031363cdd"))
+    (uuid "a3b6c90f-d994-5919-9fdf-243fd63e6ef0"))
   (label "XL2"
     (at 255.27 50.8 0)
     (fields_autoplaced)
@@ -3670,6 +3654,22 @@
       (font
         (size 1.27 1.27))
       (justify left bottom))
+    (uuid "7c366936-7187-5f8e-bcde-182550f41386"))
+  (wire
+    (pts
+      (xy 245.11 50.8)
+      (xy 242.57 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "480bc840-f4b7-52da-9b77-115031363cdd"))
+  (label "XL1"
+    (at 242.57 50.8 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
     (uuid "a951ae6a-ab95-5e83-b0a7-49af6e20a841"))
   (text "RF: Nordic matching network (keep values), then Johanson antenna tee match"
     (at 215 120 0)
@@ -3703,7 +3703,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Inductor_SMD:L_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:INDC0603X03L_C"
       (at 220.98 142.24 0)
       (effects
         (font
@@ -3766,7 +3766,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Inductor_SMD:L_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:INDC0603X03L_C"
       (at 238.76 142.24 0)
       (effects
         (font
@@ -3818,7 +3818,7 @@
     (uuid "9da04d68-9a8f-518c-9c00-c375fc51560d"))
   (symbol
     (lib_id "Device:C")
-    (at 229.87 148.59 0)
+    (at 229.87 148.59 180)
     (unit 1)
     (in_bom yes)
     (on_board yes)
@@ -3836,7 +3836,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:CAPC0603X03L_C"
       (at 229.87 148.59 0)
       (effects
         (font
@@ -3950,7 +3950,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Inductor_SMD:L_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:INDC0603X03L_C"
       (at 256.54 142.24 0)
       (effects
         (font
@@ -4002,7 +4002,7 @@
     (uuid "4bd2fdce-8788-50c8-bf66-12621305565f"))
   (symbol
     (lib_id "Device:C")
-    (at 247.65 148.59 0)
+    (at 247.65 148.59 180)
     (unit 1)
     (in_bom yes)
     (on_board yes)
@@ -4020,7 +4020,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:CAPC0603X03L_C"
       (at 247.65 148.59 0)
       (effects
         (font
@@ -4186,7 +4186,7 @@
     (uuid "d89ee952-390c-542e-b815-1dedbb9673ac"))
   (symbol
     (lib_id "Device:C")
-    (at 265.43 148.59 0)
+    (at 265.43 148.59 180)
     (unit 1)
     (in_bom yes)
     (on_board yes)
@@ -4204,7 +4204,7 @@
         (font
           (size 1.27 1.27))
         (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+    (property "Footprint" "BLE_EnvSensor:CAPC0603X03L_C"
       (at 265.43 148.59 0)
       (effects
         (font

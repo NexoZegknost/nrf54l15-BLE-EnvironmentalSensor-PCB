@@ -81,7 +81,7 @@ def bs_cr2032_8():
     L.append(f'  (fp_text user "-" (at 2.8 {f(Y(0.8))}) (layer "F.SilkS") (effects (font (size 1.5 1.5) (thickness 0.2))))')
     c = 10.5  # coin cell (20 mm) overhangs the 15.9 mm holder
     L.append(f'  (fp_rect (start {f(-c)} {f(Y(-1.0))}) (end {f(c)} {f(Y(27.4))}) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))')
-    L.append(f'  (pad "1" smd roundrect (at 0 {f(Y(24.9))}) (size 3.2 4.0) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.1))')
+    L.append(f'  (pad "1" smd roundrect (at 0 {f(Y(25.2))}) (size 3.2 3.4) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.1))')
     L.append(f'  (pad "2" smd roundrect (at 0 {f(Y(0.8))}) (size 2.2 2.6) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.1))')
     for x in (-3.6, 3.6):
         L.append(f'  (pad "" np_thru_hole oval (at {f(x)} {f(Y(6.3))}) (size 1.3 3.3) (drill oval 1.3 3.3) (layers "*.Cu" "*.Mask"))')
@@ -89,5 +89,4 @@ def bs_cr2032_8():
     open(os.path.join(OUT, name + '.kicad_mod'), 'w').write('\n'.join(L) + '\n')
     print('wrote', name)
 
-qfn52()
-bs_cr2032_8()
+bs_cr2032_8()  # nRF54L15 block footprints come from the Nordic layout (export_nordic_fp.py)

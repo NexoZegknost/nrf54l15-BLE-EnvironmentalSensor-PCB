@@ -87,7 +87,10 @@ NRF_RIGHT = ([(n, f'P0.0{i}', 'bidirectional') for i, n in enumerate(['25', '26'
                  ('6', 'P1.16')]]
              + [None]
              + [(str(12 + i), f'P2.{i:02d}' + ('/SWO' if i == 7 else ''), 'bidirectional') for i in range(11)])
-NRF_FP = 'BLE_EnvSensor:Nordic_QFN-52-1EP_6x6mm_P0.4mm_EP4.7x4.7mm'
+NRF_FP = 'BLE_EnvSensor:QFN53P40_600x600x90L35x20T470N'
+# Footprints of the Nordic reference block are copied from the Nordic layout (Altium -> KiCad import)
+N_C0201 = 'BLE_EnvSensor:CAPC0603X03L_C'
+N_L0201 = 'BLE_EnvSensor:INDC0603X03L_C'
 
 def make_nrf_symbol():
     name = 'nRF54L15-QGAA'
@@ -352,44 +355,46 @@ s1.text((115, 268), 'Unused GPIOs left open (no-connect). NFC not used. SWDIO pu
 # Decoupling (top-left block)
 s1.text((20, 30), 'Supply decoupling (Nordic reference, Config 1: VDD 1.8-3.6 V, DC/DC on)', 1.5)
 x0 = 25.4
-for i, (ref, val, fp, mpn) in enumerate([('C3', '10uF', C0402, ''), ('C10', '100nF', C0201, ''),
-                                         ('C4', '100nF', C0201, ''), ('C7', '100nF', C0201, ''),
-                                         ('C8', '100nF', C0201, '')]):
-    s1.place('Device:C', ref, val, (g(x0 + i * 12.7), 50.8), fp=fp, conn={'1': 'VDD', '2': 'GND'})
+for i, (ref, val, fp, flip) in enumerate([('C3', '10uF', 'BLE_EnvSensor:CAPC1005X04L', True),
+                                          ('C10', '100nF', N_C0201, False), ('C4', '100nF', N_C0201, False),
+                                          ('C7', '100nF', N_C0201, False), ('C8', '100nF', N_C0201, False)]):
+    # pin numbers follow the Nordic layout pads (C3 pad 1 = GND), so the symbol is rotated instead
+    conn = {'1': 'GND', '2': 'VDD'} if flip else {'1': 'VDD', '2': 'GND'}
+    s1.place('Device:C', ref, val, (g(x0 + i * 12.7), 50.8), rot=180 if flip else 0, fp=fp, conn=conn)
 s1.text((20, 66), 'C3+C10 at pins 51/52, C4 pin 11, C7 pin 23, C8 pin 39')
 # DC/DC
 s1.text((100, 30), 'DC/DC and internal regulator decoupling', 1.5)
-s1.place('Device:L', 'L1', '4.7uH', (106.68, 45.72), rot=90, fp='Inductor_SMD:L_0603_1608Metric',
+s1.place('Device:L', 'L1', '4.7uH', (106.68, 45.72), rot=90, fp='BLE_EnvSensor:INDC1608X06L',
          fields=flds('TDK', 'MLZ1608M4R7WT000'), conn={'1': ('L', 'DCC'), '2': ('L', 'DECD')})
-s1.place('Device:C', 'C1', '2.2uF', (127, 50.8), fp=C0201, fields=flds('Murata', 'GRM033R61A225KE47'),
-         conn={'1': ('L', 'DECD'), '2': 'GND'})
-s1.place('Device:FerriteBead_Small', 'FB1', '120R@100MHz', (142.24, 45.72), rot=90, fp=L0201,
+s1.place('Device:C', 'C1', '2.2uF', (127, 50.8), rot=180, fp=N_C0201, fields=flds('Murata', 'GRM033R61A225KE47'),
+         conn={'1': 'GND', '2': ('L', 'DECD')})
+s1.place('Device:FerriteBead_Small', 'FB1', '120R@100MHz', (142.24, 45.72), rot=90, fp=N_L0201,
          fields=flds('Murata', 'BLM03AG121SN1D'), conn={'1': ('L', 'DECD'), '2': ('L', 'DECA')})
-s1.place('Device:C', 'C12', '2.2uF', (160.02, 50.8), fp=C0201, fields=flds('Murata', 'GRM033R61A225KE47'),
-         conn={'1': ('L', 'DECA'), '2': 'GND'})
-s1.place('Device:C', 'C5', '2.2nF', (172.72, 50.8), fp=C0201, conn={'1': ('L', 'DECA'), '2': 'GND'})
+s1.place('Device:C', 'C12', '2.2uF', (160.02, 50.8), rot=180, fp=N_C0201, fields=flds('Murata', 'GRM033R61A225KE47'),
+         conn={'1': 'GND', '2': ('L', 'DECA')})
+s1.place('Device:C', 'C5', '2.2nF', (172.72, 50.8), rot=180, fp=N_C0201, conn={'1': 'GND', '2': ('L', 'DECA')})
 # Crystals
 s1.text((200, 30), 'Crystals (load caps internal, INTCAP: CL 8 pF X2 / 9 pF X1)', 1.5)
-X2 = s1.place('BLE_EnvSensor:Crystal_GND24', 'X2', '32MHz', (215.9, 50.8), tb=True, fp='Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm',
+X2 = s1.place('BLE_EnvSensor:Crystal_GND24', 'X2', '32MHz', (215.9, 50.8), tb=True, fp='BLE_EnvSensor:BT-XTAL_2016',
               fields=flds('Kyocera AVX', 'CX2016DB32000D0FLJCC', 'C1985268'),
               conn={'1': ('L', 'XC1'), '3': ('L', 'XC2'), '2': 'GND', '4': 'GND'})
-s1.place('Device:Crystal', 'X1', '32.768kHz', (248.92, 50.8), tb=True, fp='Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm',
-         fields=flds('TXC', '9HT11-32.768KDZC-T', 'C2450167'), conn={'1': ('L', 'XL1'), '2': ('L', 'XL2')})
+s1.place('Device:Crystal', 'X1', '32.768kHz', (248.92, 50.8), rot=180, tb=True, fp='BLE_EnvSensor:XTAL_2012',
+         fields=flds('TXC', '9HT11-32.768KDZC-T', 'C2450167'), conn={'1': ('L', 'XL2'), '2': ('L', 'XL1')})
 
 # RF chain, drawn with real wires: ANT -L2- N1 -L3- N2 -L4- RF_50R -C20- AM -L21- ANT1
 s1.text((215, 120), 'RF: Nordic matching network (keep values), then Johanson antenna tee match', 1.5)
 s1.text((215, 125), 'Place matching network as close as possible to U1. RF_50R..ANT_FEED: 50 ohm CPWG, net class RF_50R')
 y = 142.24; xs = 220.98; step = 17.78
-series = [('L2', 'Device:L', '2.7nH', L0201, flds('Murata', 'LQP03HQ2N7B02')),
-          ('L3', 'Device:L', '3.5nH', L0201, flds('Murata', 'LQP03HQ3N5B02')),
-          ('L4', 'Device:L', '3.5nH', L0201, flds('Murata', 'LQP03HQ3N5B02')),
+series = [('L2', 'Device:L', '2.7nH', N_L0201, flds('Murata', 'LQP03HQ2N7B02')),
+          ('L3', 'Device:L', '3.5nH', N_L0201, flds('Murata', 'LQP03HQ3N5B02')),
+          ('L4', 'Device:L', '3.5nH', N_L0201, flds('Murata', 'LQP03HQ3N5B02')),
           ('C20', 'Device:C', '1.0pF tune', C0402,
            flds('Johanson', 'QSCF500Q1R0B1GV001T')),
           ('L21', 'Device:L', '3.9nH tune', L0402, flds('Johanson', 'LRC0402CS3N9GV001T'))]
-shunts = [('C6', 'Device:C', '1.5pF', C0201, flds('Murata', 'GJM0335C1E1R5WB01')),
-          ('C9', 'Device:C', '2.0pF', C0201, flds('Murata', 'GJM0335C1E2R0WB01')),
-          ('C11', 'Device:C', '0.3pF', C0201, flds('Murata', 'GRM0335C1HR30BA01')),
-          ('L20', 'Device:L', '2.7nH tune', L0402, flds('Johanson', 'LRC0402CS2N7GV001T'))]
+shunts = [('C6', 'Device:C', '1.5pF', N_C0201, flds('Murata', 'GJM0335C1E1R5WB01'), 180),
+          ('C9', 'Device:C', '2.0pF', N_C0201, flds('Murata', 'GJM0335C1E2R0WB01'), 180),
+          ('C11', 'Device:C', '0.3pF', N_C0201, flds('Murata', 'GRM0335C1HR30BA01'), 180),
+          ('L20', 'Device:L', '2.7nH tune', L0402, flds('Johanson', 'LRC0402CS2N7GV001T'), 0)]
 node_names = ['RF_N1', 'RF_N2', 'RF_50R', 'ANT_MATCH']
 prev_out = None
 for i, (ref, lid, val, fp, f) in enumerate(series):
@@ -402,8 +407,8 @@ for i, (ref, lid, val, fp, f) in enumerate(series):
     else:
         node = (g(xs + (i - 0.5) * step), y)
         s1.wire(prev_out, node); s1.wire(node, pin_in); s1.junction(node)
-        sref, slid, sval, sfp, sf = shunts[i - 1]
-        sh = s1.place(slid, sref, sval, (node[0], g(y + 3.81 + 2.54)), fp=sfp, fields=sf)
+        sref, slid, sval, sfp, sf, srot = shunts[i - 1]
+        sh = s1.place(slid, sref, sval, (node[0], g(y + 3.81 + 2.54)), rot=srot, fp=sfp, fields=sf)
         top_pin = min((sh['pins'][k][0] for k in sh['pins']), key=lambda p: p[1])
         bot_key = max(sh['pins'], key=lambda k: sh['pins'][k][0][1])
         s1.wire(node, top_pin)
