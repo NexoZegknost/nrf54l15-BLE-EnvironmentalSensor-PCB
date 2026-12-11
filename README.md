@@ -22,7 +22,7 @@ Calc/       Hand calculations (50 Ω CPWG, battery life, ...)
 Design/     Pin assignment, BOM draft, design decisions, layout checklist
 Docs/       Datasheets, Nordic reference layout, JLCPCB stack-up
             Docs/Knowledge/: project knowledge base (Vietnamese), start here
-Hardware/   Altium project (schematic, PCB, libraries)
+Hardware/   KiCad project (schematic, PCB, libraries)
 Output/     Gerber, drill, BOM, pick & place, ERC/DRC reports
 Report/     Project report
 Slides/     Presentation slides
@@ -33,9 +33,9 @@ Missing datasheets can be fetched with `Docs/download_datasheets.ps1` (Windows P
 ## Status
 
 - [x] Component selection and pin assignment
-- [ ] 50 Ω CPWG dimensions
-- [ ] Schematic
-- [ ] PCB layout
+- [x] 50 Ω CPWG dimensions
+- [x] Schematic
+- [x] PCB layout
 - [ ] Manufacturing outputs
 - [ ] Report and slides
 
