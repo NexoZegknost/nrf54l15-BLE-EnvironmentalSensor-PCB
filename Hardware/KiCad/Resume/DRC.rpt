@@ -1,0 +1,47 @@
+** Drc report for BLE_EnvSensor.kicad_pcb **
+** Created on 2026-12-11T22:59:08 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 9 DRC violations **
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(104.3000 mm, 111.5000 mm): Footprint R3
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(105.0000 mm, 118.7500 mm): Footprint R1
+[lib_footprint_mismatch]: Footprint 'L_0402_1005Metric' does not match copy in library 'Inductor_SMD'
+    Local override; warning
+    @(122.5000 mm, 107.3000 mm): Footprint L21
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(122.5000 mm, 109.2500 mm): Footprint C20
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(105.0000 mm, 120.9000 mm): Footprint R2
+[lib_footprint_mismatch]: Footprint 'L_0402_1005Metric' does not match copy in library 'Inductor_SMD'
+    Local override; warning
+    @(121.0500 mm, 108.2800 mm): Footprint L20
+[lib_footprint_mismatch]: Footprint 'LED_0402_1005Metric' does not match copy in library 'LED_SMD'
+    Local override; warning
+    @(102.4000 mm, 111.5000 mm): Footprint D1
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(101.2000 mm, 117.0000 mm): Footprint C23
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'
+    Local override; warning
+    @(102.2750 mm, 113.9000 mm): Footprint C22
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
