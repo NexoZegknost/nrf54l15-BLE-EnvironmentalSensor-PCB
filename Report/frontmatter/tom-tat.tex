@@ -1,0 +1,26 @@
+% ==============================================================================
+% TÓM TẮT
+% ==============================================================================
+\ChuongPhu{Tóm tắt}
+
+Đề tài trình bày thiết kế phần cứng (sơ đồ nguyên lý và PCB 4 lớp $25 \times 35\text{ mm}$)
+cho module cảm biến môi trường BLE chạy pin cúc áo CR2032, đo nhiệt độ, độ ẩm và áp suất
+không khí.
+
+Hệ thống dùng vi điều khiển Nordic \texttt{nRF54L15-QGAA} (bật DC/DC nội, bỏ tụ tải thạch
+anh ngoài nhờ \texttt{INTCAP}) kết hợp cảm biến Bosch \texttt{BME280} giao tiếp I$^2$C
+(\texttt{0x76}) và anten gốm Johanson \texttt{2450AT18A100E}. Đường truyền RF 50~$\Omega$
+CPWG trên stack-up \texttt{JLC04161H-1080} được tính bằng công thức giải tích, bộ giải
+trường 2D sai phân hữu hạn và đối chiếu Saturn PCB Toolkit v8.48. Toàn bộ mạch được hiện thực
+và kiểm tra tự động trên KiCad.
+
+Kết quả đạt được gồm đường truyền CPWG $W = 0,12\text{ mm}$, $G = 0,15\text{ mm}$
+($Z_0 \approx 50\ \Omega$), sơ đồ nguyên lý 32 linh kiện khớp 100\% 23 net và đạt 0~lỗi /
+0~cảnh báo ERC trên KiCad~10, PCB 4 lớp (đã xử lý lỗi kết nối \texttt{C9} trên \texttt{F.Cu}),
+thời lượng pin CR2032 ước tính $1,4\text{--}2,4\text{ năm}$ (quảng bá 1--2~s), cùng bộ tệp
+Gerber, Drill và Pick \& Place (31 linh kiện). Các bước cần thực hiện tiếp trước sản xuất
+gồm chạy lại DRC xác nhận trên KiCad~10 và rà soát 3D, chốt BOM xuất xưởng và đo kiểm thực
+tế $S_{11}$ bằng VNA sau khi gia công.
+
+\vspace{0.6em}
+\noindent\textbf{Từ khóa:} \textit{\TuKhoa}

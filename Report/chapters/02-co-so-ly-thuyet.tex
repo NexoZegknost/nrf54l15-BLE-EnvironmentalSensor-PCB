@@ -1,0 +1,150 @@
+% ==============================================================================
+% CHƯƠNG 2: CƠ SỞ LÝ THUYẾT
+% ==============================================================================
+\chapter{Cơ sở lý thuyết}
+\label{chap:co-so}
+
+\section{Các khái niệm nền tảng}
+\label{sec:khai-niem}
+
+\subsection{Chu trình hoạt động tiết kiệm năng lượng BLE}
+
+Thiết bị cảm biến BLE chạy pin cúc áo dành trên 99,9\% thời gian ở chế độ ngủ
+(\textit{System ON IDLE}). Trên \texttt{nRF54L15}, khi CPU tắt, bộ đếm \thuatngu{GRTC}[Global
+Real-Time Counter] chạy bằng thạch anh 32,768~kHz giữ 256~KB RAM với dòng tiêu thụ $2,9\ \mu\text{A}$
+\cite{nordic_nrf54l15_ds}. Khi đến chu kỳ đo (ví dụ 1~lần/phút), chip thức dậy bằng thạch
+anh 32~MHz, kích hoạt \texttt{BME280} đo một lần (\textit{forced mode}, khoảng 10~ms) qua
+I$^2$C rồi phát gói tin quảng bá BLE trên 3 kênh (37, 38, 39) trước khi quay lại ngủ
+\cite{bosch_bme280}. Vì thời gian phát rất ngắn (vài trăm $\mu\text{s}$ mỗi kênh), dòng
+trung bình dài hạn chủ yếu do dòng ngủ và chu kỳ quảng bá quyết định.
+
+\subsection{Cấp nguồn trực tiếp từ CR2032 và DC/DC nội}
+
+Pin CR2032 có điện áp từ $3,0\text{ V}$ (mới) đến khoảng $2,0\text{ V}$ (cạn)
+\cite{cr2032_panasonic_lianxin}, nằm trọn trong dải hoạt động của \texttt{nRF54L15}
+($1,8\text{--}3,6\text{ V}$ ở Cấu hình~1) và \texttt{BME280} ($1,71\text{--}3,6\text{ V}$).
+Nhờ đó, mạch nối thẳng pin vào đường nguồn chung \texttt{VDD}, bỏ được LDO ngoài (tránh dòng
+tĩnh $0,5\text{--}5\ \mu\text{A}$) và diode chống ngược cực (tránh sụt áp $0,2\text{--}0,6\text{ V}$;
+chống ngược cực dựa vào kết cấu cơ khí của đế pin).
+
+Để giảm dòng khi phát/thu RF (còn $4,8\text{ mA}$ khi TX 0~dBm và $3,4\text{ mA}$ khi RX ở
+3~V), bộ chuyển đổi \thuatngu{DC/DC buck nội}[Internal DC/DC Converter] được bật kèm cuộn
+cảm $L_1 = 4,7\ \mu\text{H}$ tại chân \texttt{DCC} và hạt ferit \texttt{FB1} lọc nhiễu
+chuyển mạch khỏi nguồn RF/analog. Tụ $10\ \mu\text{F}$ (\texttt{C3}) cùng các tụ decoupling
+$100\text{ nF}$ đặt sát chân nguồn giúp cấp dòng xung tức thời khi pin CR2032 có nội trở
+cao (10--30~$\Omega$).
+
+\subsection{Dao động thạch anh và đường truyền CPWG \texorpdfstring{50~$\Omega$}{50 Ohm}}
+
+\texttt{nRF54L15} dùng thạch anh 32~MHz (HFXO, sai số cho phép chuẩn BLE là $\pm 50\text{ ppm}$)
+cho radio và 32,768~kHz (LFXO) cho GRTC. Nhờ tích hợp sẵn tụ tải nội lập trình qua thanh
+ghi \texttt{INTCAP} (mục 5.5.1 datasheet \cite{nordic_nrf54l15_ds}), mạch không cần tụ tải
+ngoài khi hai thạch anh đặt sát chân IC.
+
+\begin{dinhnghia}[Đường truyền cao tần]
+  \label{dn:duong-truyen}
+  Ở tần số $f = 2,45\text{ GHz}$ ($\lambda_0 \approx 122,4\text{ mm}$), với hằng số điện môi
+  hiệu dụng $\varepsilon_{\text{eff}} \approx 2,8$, bước sóng trên mạch in là
+  $\lambda \approx 73\text{ mm}$. Khi đường dẫn dài hơn $\lambda/10 \approx 7,3\text{ mm}$,
+  phải thiết kế theo chuẩn đường truyền $Z_0 = 50\ \Omega$ để tránh phản xạ công suất.
+\end{dinhnghia}
+
+Dự án chọn cấu trúc \thuatngu{CPWG}[Coplanar Waveguide with Ground] (đường tín hiệu trên lớp
+TOP có đồng GND hai bên cách khe $G$ và nối xuống mặt phẳng GND Inner~1 bằng hàng via khâu
+bước $\le \lambda/20 \approx 3,6\text{ mm}$) vì vừa tương thích với vùng phủ đồng trên bo nhỏ,
+vừa hạn chế nhiễu ghép sang mạch số và đồng bộ với thiết kế tham chiếu của Nordic và Johanson
+\cite{nordic_nrf54l15_ref, johanson_2450at18a100}.
+
+\subsection{Vùng cấm đồng anten và nối đất đặc biệt của PA}
+
+Anten chip dùng mặt phẳng GND làm đối trọng bức xạ; nếu có đồng nằm dưới hoặc sát thân
+anten, tần cộng hưởng sẽ bị lệch và hiệu suất giảm mạnh. Do đó vùng \textit{keep-out} quanh
+anten phải trống đồng trên cả 4 lớp và có hàng via GND dọc mép đất \cite{johanson_2450at18a100}.
+Đồng thời, theo ghi chú bắt buộc của Nordic \cite{nordic_nrf54l15_ref}, tụ \texttt{C6}
+($1,5\text{ pF}$) chỉ nối GND về chân~35 (\texttt{VSS\_PA}) trên lớp TOP (và chân~35 chỉ nối
+pad giữa pin~53) để thu gọn vòng dòng hồi tiếp cao tần, còn tụ lọc hài \texttt{C9} ($2,0\text{ pF}$)
+chỉ nối xuống mặt phẳng GND lớp BOTTOM qua via có \textit{anti-pad} trên Inner~1.
+
+\section{Mô hình toán học}
+\label{sec:mo-hinh}
+
+\subsection{Tụ tải thạch anh và trở kháng đường truyền CPWG}
+
+Điện dung tải hiệu dụng tại cặp chân thạch anh được xấp xỉ bởi:
+\begin{equation}
+  \label{eq:cl-xtal}
+  C_L \;\approx\; \frac{C_{\text{INT}} + C_{\text{pcb1}} + C_{\text{pin}}}{2}.
+\end{equation}
+
+Với đường truyền không tổn hao, bước sóng dẫn $\lambda$, trở kháng đặc tính $Z_0$ và
+$\varepsilon_{\text{eff}}$ liên hệ với điện dung đơn vị dài có điện môi ($C$) và không
+điện môi ($C_0$) theo:
+\begin{equation}
+  \label{eq:lambda-z0}
+  \lambda = \frac{c_0}{f\sqrt{\varepsilon_{\text{eff}}}}, \qquad
+  Z_0 = \frac{1}{c_0 \sqrt{C \cdot C_0}}, \qquad
+  \varepsilon_{\text{eff}} = \frac{C}{C_0}.
+\end{equation}
+
+Theo công thức giải tích conformal mapping của Wadell \cite{wadell1991} (giả thiết đồng mỏng
+$t = 0$, bỏ qua solder mask), với $a = W/2$, $b = W/2 + G$, $k = a/b$ và
+$k_1 = \tanh(\pi a/2H)/\tanh(\pi b/2H)$:
+\begin{khungcongthuc}[Công thức giải tích CPWG ($t = 0$, không solder mask)]
+  \begin{equation}
+    \label{eq:cpwg-analytic}
+    r = \frac{K(k_1)/K'(k_1)}{K(k)/K'(k)}, \qquad
+    \varepsilon_{\text{eff}} = \frac{1 + \varepsilon_r r}{1 + r}, \qquad
+    Z_0 = \frac{60\pi}{\sqrt{\varepsilon_{\text{eff}}}\left(\dfrac{K(k)}{K'(k)} + \dfrac{K(k_1)}{K'(k_1)}\right)}.
+  \end{equation}
+\end{khungcongthuc}
+
+Do stack-up \texttt{JLC04161H-1080} có điện môi mỏng ($H = 76,4\ \mu\text{m}$) và đồng dày
+$t = 35\ \mu\text{m}$ ($t/H \approx 0,46$) kèm solder mask ($15,24\ \mu\text{m}, \varepsilon_{\text{sm}} = 3,8$),
+giả thiết $t = 0$ cho $Z_0$ cao hơn thực tế 4--10~$\Omega$. Vì vậy dự án giải phương trình
+Laplace 2D $\nabla\cdot(\varepsilon \nabla \phi) = 0$ bằng sai phân hữu hạn trên lưới
+$d \in [0,8;\, 2,5]\ \mu\text{m}$ (\texttt{Calc/cpwg\_fd\_solver.py}) để tính chính xác
+$C$, $C_0$ và $Z_0$ theo \PT{eq:lambda-z0}.
+
+\subsection{Ngân sách năng lượng và tuổi thọ pin}
+
+Dòng trung bình $I_{\text{tb}}$ và tuổi thọ pin $T_{\text{pin}}$ được ước tính theo:
+\begin{khungcongthuc}[Ngân sách năng lượng và tuổi thọ pin]
+  \begin{equation}
+    \label{eq:battery-life}
+    \NoiBat{
+      I_{\text{tb}} = I_{\text{ngủ}} + I_{\text{cảm biến}} + \frac{Q_{\text{adv}}}{T_{\text{adv}}},
+      \qquad
+      T_{\text{pin}} = \frac{C_{\text{pin}}}{I_{\text{tb}}}
+    }
+  \end{equation}
+\end{khungcongthuc}
+
+\begin{vidu}[Ước tính thời lượng pin CR2032]
+  Cho $I_{\text{ngủ}} = 2,9\ \mu\text{A}$ (nRF54L15 System ON IDLE), $I_{\text{cảm biến}}
+  = 0,16\ \mu\text{A}$ (BME280 đo 1~lần/phút), $Q_{\text{adv}} = 15\ \mu\text{C}$ (giả định
+  mỗi lần quảng bá 3~kênh ở 0~dBm) và $C_{\text{pin}} = 225\text{ mAh}$ (giả định). Tính
+  $T_{\text{pin}}$ khi $T_{\text{adv}} = 1\text{ s}$ và $2\text{ s}$.
+\end{vidu}
+\begin{loigiai}
+  Thay số vào \PT{eq:battery-life}:
+  \begin{itemize}
+    \item Với $T_{\text{adv}} = 1\text{ s}$: $I_{\text{tb}} \approx 2,9 + 0,16 + 15/1
+          \approx 18,06\ \mu\text{A} \Rightarrow T_{\text{pin}} \approx 225 / 0,018
+          = 12\,500\text{ giờ} \approx 1,4\text{ năm}$.
+    \item Với $T_{\text{adv}} = 2\text{ s}$: $I_{\text{tb}} \approx 2,9 + 0,16 + 15/2
+          \approx 10,56\ \mu\text{A} \Rightarrow T_{\text{pin}} \approx 225 / 0,01056
+          \approx 21\,300\text{ giờ} \approx 2,4\text{ năm}$.
+  \end{itemize}
+\end{loigiai}
+
+\section{Tài liệu tham chiếu và chuẩn thiết kế nền tảng}
+\label{sec:lien-quan}
+
+Thiết kế dựa trên bốn nguồn chuẩn chính hãng: (1)~bản tham chiếu 4 lớp
+\texttt{nRF54L15\_qgaa\_4L\_config1} của Nordic \cite{nordic_nrf54l15_ref} (cụm DC/DC,
+decoupling, thạch anh và mạng matching 6 phần tử 0201 kèm yêu cầu prepreg $\le 100\ \mu\text{m}$);
+(2)~tài liệu gắn anten chip Johanson \texttt{2450AT18A100} \cite{johanson_2450at18a100} (vùng
+keep-out $6,5 \times 6,5\text{ mm}$, mạng chữ~T \texttt{C20/L20/L21}); (3)~datasheet Bosch
+\texttt{BME280} \cite{bosch_bme280} (chế độ I$^2$C, địa chỉ \texttt{0x76}, cách ly nhiệt);
+và (4)~stack-up JLCPCB \texttt{JLC04161H-1080} \cite{jlcpcb_stackup} dùng prepreg 1080
+($76,4\ \mu\text{m}$, $\varepsilon_r = 3,91$).

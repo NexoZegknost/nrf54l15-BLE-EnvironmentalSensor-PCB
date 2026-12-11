@@ -1,0 +1,292 @@
+% ==============================================================================
+% CHƯƠNG 3: PHƯƠNG PHÁP THIẾT KẾ VÀ HIỆN THỰC
+% ==============================================================================
+\chapter{Phương pháp thiết kế và hiện thực}
+\label{chap:phuong-phap}
+
+\section{Kiến trúc hệ thống và lựa chọn linh kiện}
+\label{sec:du-lieu}
+
+\subsection{Sơ đồ khối phần cứng}
+
+Hệ thống phần cứng gồm năm khối chức năng liên kết trên một đường nguồn đơn \texttt{VDD}
+($2,0\text{--}3,0\text{ V}$ trực tiếp từ pin CR2032), được minh họa trong \Hinh{fig:so-do-khoi}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      khoi/.style={rectangle, rounded corners=2mm, draw=bkxanh, thick, fill=bkxanhnen,
+                   minimum height=1.0cm, align=center, font=\small\bfseries},
+      khoirf/.style={rectangle, rounded corners=2mm, draw=cam, thick, fill=vangnhat!60!white,
+                     minimum height=1.0cm, align=center, font=\small\bfseries},
+      khoicb/.style={rectangle, rounded corners=2mm, draw=xanhla, thick, fill=xanhlanhat,
+                     minimum height=1.0cm, align=center, font=\small\bfseries},
+      mui/.style={->, >=Latex, thick, bkxanh},
+      muicb/.style={<->, >=Latex, thick, xanhla},
+      muirf/.style={->, >=Latex, thick, cam}
+    ]
+    \node[khoi, text width=2.8cm] (pin) {Pin CR2032\\(BT1, 3,0~V)};
+    \node[khoi, below=0.55cm of pin, text width=2.8cm] (xtal)
+      {Thạch anh\\{\footnotesize\normalfont X2: 32~MHz (8~pF)}\\{\footnotesize\normalfont X1: 32,768~kHz (9~pF)}};
+    \node[khoi, right=1.1cm of pin, text width=4.3cm, minimum height=2.5cm] (mcu)
+      {Vi điều khiển SoC\\{\texttt{nRF54L15-QGAA}} (U1)\\{\footnotesize\normalfont Cortex-M33, Radio 2,4~GHz}\\{\footnotesize\normalfont DC/DC nội (L1 4,7~$\mu$H, FB1)}};
+    \node[khoi, above=0.65cm of mcu, text width=3.4cm] (swd)
+      {Debug SWD (J1)\\{\footnotesize\normalfont TC2030-NL (DNP)}};
+    \node[khoirf, right=1.1cm of mcu, text width=3.6cm] (match)
+      {Mạng RF \& Matching\\{\footnotesize\normalfont Nordic (L2--L4, C6, C9, C11)}\\{\footnotesize\normalfont $\rightarrow$ CPWG 50~$\Omega$ $\rightarrow$ C20/L20/L21}};
+    \node[khoirf, below=0.75cm of match, text width=3.0cm] (ant)
+      {Anten chip (ANT1)\\{\footnotesize\normalfont Johanson 2450AT18A100E}};
+    \node[khoicb, below=0.75cm of mcu, text width=4.3cm] (bme)
+      {Cảm biến \texttt{BME280} (U2)\\{\footnotesize\normalfont I$^2$C 0x76 (P1.11 SCL / P1.12 SDA)}\\{\footnotesize\normalfont Pull-up R1, R2 4,7~k$\Omega$}};
+    \node[khoicb, below=0.55cm of xtal, text width=2.8cm] (led)
+      {LED trạng thái\\{\footnotesize\normalfont D1 + R3 1~k$\Omega$ (P1.10)}};
+
+    \draw[mui] (pin.east) -- node[above, font=\scriptsize]{\texttt{VDD}} ([yshift=0.55cm]mcu.west);
+    \draw[mui] (xtal.east) -- node[pos=0.35, above, font=\scriptsize]{XC/XL} ([yshift=-0.45cm]mcu.west);
+    \draw[muicb] (swd) -- node[right, font=\scriptsize]{SWDIO/CLK/RST/SWO} (mcu);
+    \draw[muirf] (mcu) -- node[above, font=\scriptsize]{\texttt{ANT}} (match);
+    \draw[muirf] (match) -- node[right, font=\scriptsize]{50~$\Omega$} (ant);
+    \draw[muicb] (mcu) -- node[right, font=\scriptsize]{I$^2$C} (bme);
+    \draw[mui] ([yshift=-0.95cm]mcu.west) -- ++(-0.35cm,0) |- node[pos=0.75, below, font=\scriptsize]{P1.10} (led.east);
+  \end{tikzpicture}
+  \caption{Sơ đồ khối phần cứng module cảm biến môi trường BLE}
+  \label{fig:so-do-khoi}
+\end{figure}
+
+\subsection{Cơ sở lựa chọn linh kiện chính}
+
+Toàn bộ danh mục linh kiện được chọn trên cơ sở đáp ứng dải nguồn pin CR2032, tối ưu hiệu
+năng RF và sẵn sàng lắp ráp tại JLCPCB/LCSC. \Bang{tab:linh-kien-chinh} tóm tắt các linh
+kiện chủ chốt cùng lý do kỹ thuật và phương án thay thế.
+
+{\small
+\rowcolors{2}{white}{bkxanhnen}
+\begin{longtable}{L{2.2cm} L{3.9cm} L{5.3cm} L{2.8cm}}
+  \caption{Tổng hợp lựa chọn các linh kiện chủ chốt trong thiết kế}\label{tab:linh-kien-chinh}\\
+  \toprule
+  \hangtieude \thead{Khối /\\Ký hiệu} & \thead{Mã linh kiện} & \thead{Lý do lựa chọn} & \thead{Ghi chú /\\Thay thế} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \hangtieude \thead{Khối /\\Ký hiệu} & \thead{Mã linh kiện} & \thead{Lý do lựa chọn} & \thead{Ghi chú /\\Thay thế} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  SoC BLE (\texttt{U1}) & Nordic \texttt{nRF54L15-QGAA} (QFN52 $6\times 6\text{ mm}$) &
+  Dòng ngủ rất thấp ($2,9\ \mu\text{A}$), DC/DC nội, tụ tải thạch anh nội, có layout tham chiếu 4 lớp chính thức; QFN52 dễ hàn hơn gói CSP. &
+  \texttt{nRF54L15-\allowbreak QGAA-R7}; xác nhận tồn kho khi đặt. \\
+  Cảm biến (\texttt{U2}) & Bosch \texttt{BME280} (LGA-8 $2,5\times 2,5\text{ mm}$) &
+  Tích hợp 3 đại lượng T/RH/P, chạy thẳng $1,71\text{--}3,6\text{ V}$, tiêu thụ $0,16\ \mu\text{A}$ ở chế độ đo 1~lần/phút, giao tiếp I$^2$C 2~dây gọn nhẹ. &
+  Địa chỉ \texttt{0x76} (\texttt{SDO = GND}); \texttt{CSB = VDD} chọn I$^2$C. \\
+  Anten (\texttt{ANT1}) & Johanson \texttt{2450AT18A100E} (1206) &
+  Độ lợi đỉnh $1,5\text{ dBi}$, hiệu suất 74\%, cần vùng cấm đồng nhỏ hơn anten mạch in trên bo $25 \times 35\text{ mm}$, có bo đánh giá và mã LCSC \texttt{C89334}. &
+  Chân~2 (NC) hàn giữ cơ khí, không nối GND. \\
+  HFXO 32~MHz (\texttt{X2}) & Kyocera \texttt{CX2016DB32000\allowbreak D0FLJCC} (2016) &
+  $C_L = 8\text{ pF}$, sai số $\pm 10/\pm 15\text{ ppm}$ giữ biên an toàn lớn cho chuẩn BLE ($\pm 50\text{ ppm}$), $\text{ESR} \le 60\ \Omega$, cùng dòng/gói với BOM Nordic. &
+  Mã LCSC \texttt{C1985268} (còn hàng); vỏ nối GND. \\
+  LFXO 32,768~kHz (\texttt{X1}) & TXC \texttt{9HT11-32.768\allowbreak KDZC-T} (2012) &
+  $C_L = 9\text{ pF}$, $\pm 20\text{ ppm}$, $\text{ESR} \le 90\text{ k}\Omega$, khớp footprint tham chiếu Nordic và dùng tụ tải nội. &
+  LCSC \texttt{C2450167}; không dùng bản \texttt{KDZF} ($12,5\text{ pF}$). \\
+  Đế pin (\texttt{BT1}) & Lian Xin \texttt{BS-CR2032-8} (SMD) &
+  Đặt mặt BOTTOM tiết kiệm diện tích mặt TOP, giữ pin chắc chắn, kết cấu cơ khí chống lắp ngược cực nên không cần diode nối tiếp. &
+  LCSC \texttt{C7498149}; dự phòng MYOUNG \texttt{BS-2032-8} (\texttt{C964777}). \\
+  Cổng nạp (\texttt{J1}) & Tag-Connect \texttt{TC2030-IDC-NL} &
+  Chỉ dùng pad tiếp xúc lò xo trên PCB (DNP), không hàn header, không tăng chiều cao bo. &
+  Không mở solder paste ở pad; có 3 lỗ định vị NPTH. \\
+  Mạng RF Nordic & \texttt{L2--L4}, \texttt{C6}, \texttt{C9}, \texttt{C11} (0201) &
+  Dung sai chặt ($\pm 0,05\text{ pF}$, $\pm 0,1\text{ nH}$), Q cao (Murata \texttt{GJM033}/\texttt{GRM033}/\texttt{LQP03HQ}), giữ nguyên như BOM Nordic để lọc hài và về 50~$\Omega$. &
+  Không thay bằng linh kiện dung sai thông thường. \\
+  Matching anten & \texttt{C20} ($1,0\text{ pF}$), \texttt{L20} ($2,7\text{ nH}$), \texttt{L21} ($3,9\text{ nH}$) &
+  Cấu trúc chữ~T (0402) bù lệch trở kháng anten trên bo nhỏ so với bo đánh giá; đổi từ tên nháp \texttt{C21} thành cuộn cảm \texttt{L21} đúng sơ đồ Johanson. &
+  Tinh chỉnh bằng VNA sau khi gia công bo thật. \\
+\end{longtable}
+\rowcolors{1}{}{}
+}
+
+\subsection{Bảng gán chân vi điều khiển nRF54L15-QGAA}
+
+Việc gán chân trong \texttt{Design/01\_PinAssignment\_nRF54L15\_QGAA.csv} tuân thủ ba ràng buộc
+phần cứng: (1)~giữ nguyên toàn bộ chân nguồn, DC/DC, RF và thạch anh theo thiết kế tham chiếu;
+(2)~tín hiệu xung nhịp \texttt{I2C\_SCL} của khối \texttt{TWIM2x} (miền nguồn thấp port~P1)
+\quantrong{bắt buộc} đặt tại chân đồng hồ chuyên dụng \texttt{P1.11} (chân~42) và \texttt{SDA}
+đặt kế bên tại \texttt{P1.12} (chân~43) theo mục 10.1.2 của datasheet \cite{nordic_nrf54l15_ds};
+(3)~29 chân GPIO dự phòng còn lại (kể cả chân NFC \texttt{P1.02}/\texttt{P1.03}) để trống và
+gắn cờ không kết nối (\textit{no-connect}) để không tốn dòng rò. Chi tiết gán chân trình bày
+tại \Bang{tab:gan-chan}.
+
+\begin{bangbieu}{Bảng gán chân chức năng của vi điều khiển nRF54L15-QGAA (QFN52)}{tab:gan-chan}{L{2.8cm} L{3.2cm} L{3.2cm} Y}
+  \hangtieude \thead{Chân số} & \thead{Tên chân} & \thead{Tên net} & \thead{Kết nối và ghi chú} \\
+  \midrule
+  11, 23, 39, 51, 52 & \texttt{VDD} & \texttt{VDD} & Nguồn pin CR2032; kèm các tụ decoupling \texttt{C3}, \texttt{C4}, \texttt{C7}, \texttt{C8}, \texttt{C10}. \\
+  50, 49 & \texttt{DCC}, \texttt{DECD} & \texttt{DCC}, \texttt{DECD} & Đầu ra DC/DC qua \texttt{L1} $4,7\ \mu\text{H}$ vào \texttt{DECD} + \texttt{C1} $2,2\ \mu\text{F}$. \\
+  36, 47 & \texttt{DECRF}, \texttt{DECA} & \texttt{DECA} & Nối chung qua \texttt{FB1} từ \texttt{DECD}; lọc bằng \texttt{C12} ($2,2\ \mu\text{F}$) và \texttt{C5} ($2,2\text{ nF}$). \\
+  48, 53 (EP) & \texttt{VSS}, \texttt{VSS\_EP} & \texttt{GND} & Nối GND; pad giữa EP nối mảng via nhiệt xuống GND. \\
+  34, 35 & \texttt{ANT}, \texttt{VSS\_PA} & \texttt{ANT}, \texttt{GND} & Ngõ ra PA vào mạng Nordic; \texttt{VSS\_PA} chỉ nối \texttt{C6} trên TOP và EP. \\
+  37, 38 & \texttt{XC1}, \texttt{XC2} & \texttt{XC1}, \texttt{XC2} & Thạch anh 32~MHz \texttt{X2} (tụ tải nội \texttt{INTCAP} 8~pF). \\
+  1, 2 & \texttt{P1.00/XL1}, \texttt{P1.01/XL2} & \texttt{XL1}, \texttt{XL2} & Thạch anh 32,768~kHz \texttt{X1} (tụ tải nội \texttt{INTCAP} 9~pF). \\
+  42, 43 & \texttt{P1.11}, \texttt{P1.12} & \texttt{I2C\_SCL}, \texttt{I2C\_SDA} & Giao tiếp \texttt{BME280} (\texttt{P1.11} là chân clock); pull-up \texttt{R1}, \texttt{R2} $4,7\text{ k}\Omega$. \\
+  41 & \texttt{P1.10} & \texttt{LED} & Điều khiển LED trạng thái \texttt{D1} qua \texttt{R3} $1\text{ k}\Omega$ ($\approx 1\text{ mA}$). \\
+  27, 28, 33, 19 & \texttt{SWDIO}, \texttt{SWDCLK}, \texttt{nRESET}, \texttt{P2.07/SWO} & \texttt{SWDIO}, \texttt{SWDCLK}, \texttt{NRESET}, \texttt{SWO} & Nối cổng nạp Tag-Connect \texttt{J1} (có pull-up/pull-down nội). \\
+  29 chân GPIO khác & \texttt{P0.00--06}, \texttt{P1.02--09}, \texttt{P1.13--16}, \texttt{P2.00--06, 08--10} & \textit{No-connect} & Đánh dấu no-connect trên schematic, không nối mạch. \\
+\end{bangbieu}
+
+\section{Quy trình thực hiện thiết kế}
+\label{sec:quy-trinh}
+
+Quy trình thực hiện từ đặc tả bài toán đến bộ tệp chế tạo hoàn chỉnh được tóm tắt như
+\Hinh{fig:quy-trinh}. Mặc dù bộ tài liệu thiết kế ban đầu chuẩn bị hướng dẫn cho cả Altium
+Designer, toàn bộ hiện thực thực tế được xây dựng đồng bộ trên hệ sinh thái \textbf{KiCad}
+kèm các kịch bản Python giúp kiểm soát chính xác tọa độ, netlist và khả năng tái lập.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[node distance=0.85cm,
+      buoc/.style={rectangle, rounded corners=2mm, draw=bkxanh, thick, fill=bkxanhnen,
+                   text width=2.45cm, minimum height=1.2cm, align=center, font=\footnotesize\bfseries},
+      mui/.style={-Latex, thick, bkxanhsang}]
+    \node[buoc] (a) {1. Chọn linh kiện\\\& gán chân};
+    \node[buoc, right=of a] (b) {2. Tính CPWG\\\& ngân sách pin};
+    \node[buoc, right=of b] (c) {3. Schematic 3 trang\\\& kiểm tra netlist};
+    \node[buoc, right=of c] (d) {4. Layout PCB 4 lớp\\\& quy tắc RF};
+    \node[buoc, below=1.0cm of d, fill=xanhlanhat, draw=xanhla] (e) {5. DRC, Gerber,\\Drill \& CPL};
+    \draw[mui] (a) -- (b);
+    \draw[mui] (b) -- (c);
+    \draw[mui] (c) -- (d);
+    \draw[mui] (d) -- (e);
+    \draw[mui, dashed] (e.south) -- ++(0,-0.35cm) -| (c.south) node[pos=0.25, below=2pt, font=\footnotesize\itshape]{hiệu chỉnh quy tắc / silkscreen};
+  \end{tikzpicture}
+  \caption{Quy trình thiết kế và kiểm tra phần cứng đã thực hiện}
+  \label{fig:quy-trinh}
+\end{figure}
+
+\subsection{Thiết kế sơ đồ nguyên lý phân cấp}
+
+Sơ đồ nguyên lý được tổ chức theo cấu trúc phân cấp gồm trang gốc
+\path{BLE_EnvSensor.kicad_sch} (\Hinh{fig:sch-root}) liên kết ba trang con qua các nhãn toàn cục (\textit{global label}:
+\texttt{I2C\_SCL}, \texttt{I2C\_SDA}, \texttt{LED}, \texttt{SWDIO}, \texttt{SWDCLK}, \texttt{NRESET},
+\texttt{SWO}) và hai biểu tượng nguồn chung \texttt{VDD}, \texttt{GND}:
+\begin{itemize}
+  \item \textbf{Trang 1 (\texttt{01\_MCU\_RF.kicad\_sch}, \Hinh{fig:sch-mcu}):} Chứa \texttt{U1}
+        (\texttt{nRF54L15-QGAA}), cụm tụ decoupling, mạch buck \texttt{L1}/\texttt{FB1}, hai
+        thạch anh \texttt{X1}/\texttt{X2} kèm ghi chú \texttt{INTCAP}, mạng matching Nordic
+        (\texttt{L2--L4}, \texttt{C6}, \texttt{C9}, \texttt{C11}), mạng matching anten chữ~T
+        (\texttt{C20}, \texttt{L20}, \texttt{L21}) và \texttt{ANT1}. Các lưu ý đặc biệt về
+        nối đất \texttt{C6}, \texttt{C9}, chân~35 và chân~2 anten được ghi trực tiếp lên bản vẽ.
+  \item \textbf{Trang 2 (\texttt{02\_Sensor.kicad\_sch}, \Hinh{fig:sch-sensor}):} Chứa
+        \texttt{U2} (\texttt{BME280}), cặp tụ lọc \texttt{C22}/\texttt{C23} $100\text{ nF}$
+        đặt sát chân \texttt{VDD}/\texttt{VDDIO}, hai điện trở kéo lên \texttt{R1}/\texttt{R2}
+        $4,7\text{ k}\Omega$ (đủ nhanh cho chuẩn 100--400~kHz mà không tiêu thụ dòng khi bus rảnh),
+        cùng nhánh LED báo trạng thái \texttt{R3} $1\text{ k}\Omega$ + \texttt{D1}. Trong thư viện
+        cục bộ của project, chân \texttt{SDO} của \texttt{BME280} được cấu hình kiểu
+        \textit{passive} để phù hợp vai trò chân chọn địa chỉ nối \texttt{GND}.
+  \item \textbf{Trang 3 (\texttt{03\_Power\_Debug.kicad\_sch}, \Hinh{fig:sch-pwr}):} Chứa đế
+        pin \texttt{BT1} (\texttt{BS-CR2032-8}), cặp cờ nguồn \texttt{PWR\_FLAG} trên
+        \texttt{VDD} và \texttt{GND}, cùng footprint nạp \texttt{J1} (\texttt{TC2030-IDC-NL})
+        được đánh dấu không lắp linh kiện (DNP).
+\end{itemize}
+
+\chenhinh[0.86\linewidth]{sch-1.png}{Trang gốc phân cấp sơ đồ nguyên lý (\texttt{BLE\_EnvSensor.kicad\_sch})}{fig:sch-root}
+\chenhinh[0.92\linewidth]{sch-2.png}{Sơ đồ nguyên lý khối vi điều khiển, nguồn DC/DC, thạch anh và RF (\texttt{01\_MCU\_RF.kicad\_sch})}{fig:sch-mcu}
+\haihinh{sch-3.png}{Khối cảm biến BME280 và LED (\texttt{02\_Sensor.kicad\_sch})}{fig:sch-sensor}
+        {sch-4.png}{Khối nguồn CR2032 và cổng SWD (\texttt{03\_Power\_Debug.kicad\_sch})}{fig:sch-pwr}
+        {Sơ đồ nguyên lý khối cảm biến, nguồn và gỡ lỗi SWD}{fig:sch-sub}
+
+\subsection{Cấu trúc lớp PCB (Stack-up) và quy tắc thiết kế}
+
+Dự án sử dụng cấu trúc 4 lớp \texttt{JLC04161H-1080} dày $1,6\text{ mm}$, đồng ngoài 1~oz
+($0,035\text{ mm}$) và đồng trong 0,5~oz ($0,0152\text{ mm}$), được tóm tắt tại
+\Bang{tab:stackup}. Việc chọn biến thể prepreg \texttt{1080} ($H = 0,0764\text{ mm}$) bảo đảm
+điều kiện bắt buộc $\le 100\ \mu\text{m}$ giữa lớp TOP và Inner~1 của Nordic, đồng thời giúp
+bề rộng đường 50~$\Omega$ thu nhỏ về mức $0,12\text{ mm}$ phù hợp bước chân $0,4\text{ mm}$
+của gói QFN52 (thay vì $\approx 3\text{ mm}$ nếu dùng bo 2 lớp dày $1,6\text{ mm}$).
+
+\begin{bangbieu}{Thông số stack-up 4 lớp JLCPCB JLC04161H-1080 sử dụng trong thiết kế}{tab:stackup}{L{2.8cm} L{3.2cm} C{2.3cm} Y}
+  \hangtieude \thead{Lớp} & \thead{Vật liệu / Ký hiệu} & \thead{Độ dày (mm)} & \thead{Vai trò trong thiết kế} \\
+  \midrule
+  Top Solder Mask & Solder Resist ($\varepsilon_r = 3,8$) & 0,01524 & Phủ bảo vệ; làm giảm $Z_0$ khoảng $3\ \Omega$ \\
+  \texttt{F.Cu} (TOP) & Đồng 1~oz & 0,035 & Linh kiện SMD, đường RF CPWG 50~$\Omega$, phủ GND \\
+  Dielectric~1 & Prepreg 1080 ($\varepsilon_r = 3,91$) & \onoibat 0,0764 & Điện môi quyết định trở kháng đường RF \\
+  \texttt{In1.Cu} (Inner~1) & Đồng 0,5~oz & 0,0152 & \otot Mặt phẳng \texttt{GND} liền mạch (tham chiếu RF) \\
+  Dielectric~2 & Core NP-155F ($\varepsilon_r = 4,43$) & 1,265 & Lõi cứng cách điện giữa hai mặt phẳng nguồn/đất \\
+  \texttt{In2.Cu} (Inner~2) & Đồng 0,5~oz & 0,0152 & Mặt phẳng nguồn \texttt{VDD} phủ toàn bo (trừ keep-out) \\
+  Dielectric~3 & Prepreg 1080 ($\varepsilon_r = 3,91$) & 0,0764 & Điện môi đối xứng mặt đáy \\
+  \texttt{B.Cu} (BOTTOM) & Đồng 1~oz & 0,035 & Đế pin CR2032, vài đoạn chuyển lớp, phủ GND \& C9 \\
+  Bottom Solder Mask & Solder Resist ($\varepsilon_r = 3,8$) & 0,01524 & Phủ bảo vệ mặt đáy \\
+\end{bangbieu}
+\nguonbang{Tổng hợp từ tệp \path{jlcpcb_4L_1.6mm_outer1oz_inner0.5oz_JLC04161H-1080.stackupx}.}
+
+Các quy tắc thiết kế (\textit{Design Rules}) trong \path{BLE_EnvSensor.kicad_pro} và
+\path{build_pcb.py} được cấu hình với biên an toàn so với năng lực JLCPCB 4 lớp: khoảng
+cách tối thiểu $0,1\text{ mm}$, bề rộng mạch tối thiểu $0,1\text{ mm}$, cách mép bo
+$0,3\text{ mm}$, lỗ khoan tối thiểu $0,2\text{ mm}$, đường kính via tối thiểu $0,4\text{ mm}$
+(vành khuyên tối thiểu $0,1\text{ mm}$). Ba lớp net (\textit{netclass}) được áp dụng:
+\texttt{Default} ($W = 0,15\text{ mm}$, clearance $0,15\text{ mm}$, via $0,45/0,20\text{ mm}$),
+\texttt{Power} cho net \texttt{VDD} ($W = 0,30\text{ mm}$, clearance $0,125\text{ mm}$) và
+\texttt{RF\_50R} cho các dây \texttt{RF\_50R}, \texttt{ANT\_MATCH}, \texttt{ANT\_FEED}
+(\quantrong{$W = 0,12\text{ mm}$, clearance $0,15\text{ mm}$}).
+
+\subsection{Quy tắc bố trí linh kiện và đi dây PCB 4 lớp}
+
+\begin{enumerate}
+  \item \textbf{Kế thừa nguyên khối tham chiếu Nordic:} Cụm \texttt{U1}, các tụ lọc nguồn,
+        \texttt{L1}, \texttt{FB1}, hai thạch anh \texttt{X1}/\texttt{X2} và mạng matching
+        \texttt{L2--L4/C6/C9/C11} cùng toàn bộ đường đồng và via nguyên bản của Nordic được
+        trích xuất sang \texttt{nordic\_ref.kicad\_pcb}, xoay $90^\circ$ ngược chiều kim đồng hồ
+        và định vị tại tâm $(112,5;\, 118,5)\text{ mm}$ trên bo kích thước $25 \times 35\text{ mm}$
+        (bo góc bán kính $R = 1\text{ mm}$). Cách làm này giữ nguyên vẹn vùng nối đất nhạy cảm
+        của \texttt{C6}, \texttt{C9} và chân~35 \texttt{VSS\_PA}.
+  \item \textbf{Đặt anten và vùng keep-out:} \texttt{ANT1} đặt ở góc trên bên phải bo
+        $(122,5;\, 103,0)\text{ mm}$, mặt Feed hướng về vùng GND. Vùng \textit{Rule Area}
+        kích thước $6,5 \times 6,5\text{ mm}$ (mở rộng ra tới mép bo) cấm phủ đồng và cấm via
+        trên \quantrong{cả 4 lớp}. Mạng matching chữ~T \texttt{C20/L20/L21} đặt ngay sát mép GND
+        trước chân Feed của \texttt{ANT1}.
+  \item \textbf{Đường truyền RF CPWG:} Dây \texttt{RF\_50R} nối từ đầu ra mạng Nordic đến
+        \texttt{C20} đi hoàn toàn trên lớp \texttt{F.Cu}, không chuyển lớp, không via, bẻ góc
+        $45^\circ$, bề rộng $W = 0,12\text{ mm}$, khe hở tới đồng GND xung quanh là $G = 0,15\text{ mm}$
+        và có mặt phẳng \texttt{GND} \texttt{In1.Cu} liền mạch bên dưới.
+  \item \textbf{Cách ly nhiệt cảm biến và đặt đế pin:} \texttt{BME280} (\texttt{U2}) cùng hai
+        tụ \texttt{C22/C23} và \texttt{R1/R2} đặt ở mép trái bo $(103,3;\, 116,295)\text{ mm}$,
+        cách xa \texttt{U1} và cuộn cảm \texttt{L1}. Đế pin \texttt{BT1} (\texttt{BS-CR2032-8})
+        được lật sang mặt \texttt{B.Cu} tại $(112,5;\, 121,1)\text{ mm}$; cực dương nối 3~via
+        xuống mặt phẳng \texttt{VDD} (\texttt{In2.Cu}), cực âm nối trực tiếp vùng đồng \texttt{GND}.
+  \item \textbf{Via stitching và dọn lụa in (silkscreen):} Các hàng via \texttt{GND} được đặt
+        dọc hai bên đường RF với bước $0,75\text{ mm}$ ($\le 1,5\text{ mm}$), dọc mép vùng
+        keep-out anten và quanh chu vi bo với bước $1,5\text{ mm}$. Toàn bộ ký hiệu linh kiện
+        (reference) trên lớp lụa được tự động đặt ở cỡ $0,7\text{ mm}$, nét $0,12\text{ mm}$,
+        tránh đè lên pad, via và courtyard; các tụ/cuộn 0201 quá dày trong cụm Nordic và mạch
+        matching được ẩn trên lụa nhưng vẫn giữ trên lớp \texttt{F.Fab} phục vụ lắp ráp.
+\end{enumerate}
+
+\section{Công cụ tự động hóa và kiểm chứng}
+\label{sec:cong-cu}
+
+Thay vì thao tác thủ công dễ sai sót khi ghép footprint từ Altium sang KiCad, dự án sử dụng
+bộ kịch bản Python trong \texttt{Calc/} và \texttt{Hardware/KiCad/tools/} để sinh sơ đồ nguyên
+lý, dựng layout, đổ vùng đồng, chạy DRC và kiểm chứng chéo netlist (mã nguồn chính được đưa
+vào \PhuLuc{app:du-lieu}). Đoạn mã dưới đây minh họa lõi hàm kiểm tra netlist tự động
+\texttt{check\_netlist.py}:
+
+\begin{khungma}{check_netlist.py (trích đoạn kiểm tra net)}{Python}
+for name, spec in EXPECTED.items():
+    want = frozenset(spec.split())
+    if want in gotsets:
+        continue
+    ok = False
+    best = max(got, key=lambda t: len(t[1] & want))
+    print(f'MISMATCH {name}: closest {best[0]} missing={sorted(want - best[1])}')
+\end{khungma}
+
+Quá trình kiểm tra netlist, chạy bộ giải trường 2D CPWG và đổ đồng/xuất báo cáo DRC được
+thực hiện qua chuỗi lệnh chuẩn:
+
+\begin{khungbash}[Kiểm tra CPWG, netlist và DRC trên KiCad]
+$ python Calc/cpwg_fd_solver.py
+$ kicad-cli sch export netlist -o tools/netlist.net BLE_EnvSensor.kicad_sch
+$ python3 tools/check_netlist.py tools/netlist.net
+$ /usr/bin/python3 tools/finish_pcb.py
+\end{khungbash}
+
+Toàn bộ tệp KiCad được sinh ở định dạng KiCad~7, đã mở và lưu tương thích với KiCad~10.0,
+và có thể nhập vào Altium Designer~21+ qua \textit{Import Wizard $\rightarrow$ KiCad Design
+Files} khi cần.

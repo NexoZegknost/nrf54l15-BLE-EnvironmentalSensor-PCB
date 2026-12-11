@@ -1,0 +1,157 @@
+% ==============================================================================
+% PHỤ LỤC A: DỮ LIỆU BỔ SUNG
+% ==============================================================================
+\chapter{Dữ liệu bổ sung}
+\label{app:du-lieu}
+
+Phụ lục này tổng hợp danh mục vật tư (BOM) đầy đủ của 32 linh kiện, bảng đối chiếu kết
+nối 23 net theo sơ đồ nguyên lý và mã nguồn bộ giải trường 2D sai phân hữu hạn dùng để tính
+trở kháng CPWG 50~$\Omega$.
+
+\section{Danh mục vật tư (BOM)}
+
+{\small
+\rowcolors{2}{white}{bkxanhnen}
+\begin{longtable}{L{2.0cm} L{2.0cm} L{3.5cm} L{2.2cm} C{0.8cm} L{2.8cm}}
+  \caption{Danh mục vật tư đầy đủ của module BLE\_EnvSensor (32 linh kiện)}\label{tab:bom-day-du}\\
+  \toprule
+  \hangtieude \thead{Ký hiệu} & \thead{Giá trị} & \thead{Mô tả / Mã NSX} & \thead{Footprint} & \thead{SL} & \thead{LCSC /\\Ghi chú} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \hangtieude \thead{Ký hiệu} & \thead{Giá trị} & \thead{Mô tả / Mã NSX} & \thead{Footprint} & \thead{SL} & \thead{LCSC /\\Ghi chú} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \texttt{U1} & \texttt{nRF54L15} & Nordic \texttt{nRF54L15-QGAA-R7} & QFN-52 (6$\times$6) & 1 & Ref Nordic v1.0 \\
+  \texttt{C1, C12} & $2,2\ \mu\text{F}$ & Murata \texttt{GRM033R61A225KE47} & 0201 & 2 & Ref BOM (X6T 2,5V) \\
+  \texttt{C3} & $10\ \mu\text{F}$ & MLCC X6S 6,3V & 0402 & 1 & Tụ nguồn đầu vào \\
+  \texttt{C4, C7, C8, C10} & $100\text{ nF}$ & MLCC X7R & 0201 & 4 & Decoupling \texttt{VDD} \\
+  \texttt{C5} & $2,2\text{ nF}$ & MLCC X7R 10V & 0201 & 1 & Decoupling \texttt{DECA} \\
+  \texttt{C6} & $1,5\text{ pF}$ & Murata \texttt{GJM0335C1E1R5WB01} & 0201 & 1 & Matching RF ($\pm 0,05\text{ pF}$) \\
+  \texttt{C9} & $2,0\text{ pF}$ & Murata \texttt{GJM0335C1E2R0WB01} & 0201 & 1 & Matching RF ($\pm 0,05\text{ pF}$) \\
+  \texttt{C11} & $0,3\text{ pF}$ & Murata \texttt{GRM0335C1HR30BA01} & 0201 & 1 & Matching RF ($\pm 0,1\text{ pF}$) \\
+  \texttt{FB1} & $120\ \Omega$ @ 100M & Murata \texttt{BLM03AG121SN1D} & 0201 & 1 & Lọc DC/DC 200~mA \\
+  \texttt{L1} & $4,7\ \mu\text{H}$ & TDK \texttt{MLZ1608M4R7WT000} & 0603 & 1 & Cuộn cảm DC/DC \\
+  \texttt{L2} & $2,7\text{ nH}$ & Murata \texttt{LQP03HQ2N7B02} & 0201 & 1 & Matching RF ($\pm 0,1\text{ nH}$) \\
+  \texttt{L3, L4} & $3,5\text{ nH}$ & Murata \texttt{LQP03HQ3N5B02} & 0201 & 2 & Matching RF ($\pm 0,1\text{ nH}$) \\
+  \texttt{X1} & $32,768\text{kHz}$ & TXC \texttt{9HT11-32.768\allowbreak KDZC-T} & XTAL\_2012 & 1 & \texttt{C2450167} ($C_L = 9\text{ pF}$) \\
+  \texttt{X2} & $32\text{ MHz}$ & Kyocera \texttt{CX2016DB\allowbreak 32000D0FLJCC} & XTAL\_2016 & 1 & \texttt{C1985268} ($C_L = 8\text{ pF}$) \\
+  \texttt{ANT1} & $2,45\text{ GHz}$ & Johanson \texttt{2450AT18A100E} & 1206 & 1 & \texttt{C89334} (50~$\Omega$) \\
+  \texttt{C20} & $1,0\text{ pF}$ (tune) & Tụ nối tiếp matching anten & 0402 & 1 & Giá trị eval Johanson \\
+  \texttt{L20} & $2,7\text{ nH}$ (tune) & Cuộn song song matching anten & 0402 & 1 & Giá trị eval Johanson \\
+  \texttt{L21} & $3,9\text{ nH}$ (tune) & Cuộn nối tiếp (sửa từ \texttt{C21} nháp) & 0402 & 1 & Giá trị eval Johanson \\
+  \texttt{U2} & \texttt{BME280} & Bosch \texttt{BME280} & LGA-8 2,5$\times$2,5 & 1 & Địa chỉ I\textsuperscript{2}C \texttt{0x76} \\
+  \texttt{C22, C23} & $100\text{ nF}$ & Tụ lọc \texttt{VDD}/\texttt{VDDIO} BME280 & 0402 & 2 & Sát chân \texttt{U2} \\
+  \texttt{R1, R2} & $4,7\text{ k}\Omega$ & Điện trở pull-up I\textsuperscript{2}C & 0402 & 2 & Kéo lên \texttt{VDD} \\
+  \texttt{BT1} & \texttt{CR2032} & Lian Xin \texttt{BS-CR2032-8} & BS-CR2032-8 & 1 & \texttt{C7498149} (mặt đáy) \\
+  \texttt{J1} & \texttt{TC2030-NL} & Tag-Connect \texttt{TC2030-IDC-NL} & TC2030-NL & 1 & \textbf{DNP} (không lắp) \\
+  \texttt{D1, R3} & LED / $1\text{ k}\Omega$ & LED báo trạng thái & 0402 & 2 & Nối chân \texttt{P1.10} \\
+\end{longtable}
+\rowcolors{1}{}{}
+}
+
+\section{Bảng net kiểm chứng kết nối sơ đồ nguyên lý}
+
+{\small
+\rowcolors{2}{white}{bkxanhnen}
+\begin{longtable}{L{3.5cm} L{11.4cm}}
+  \caption{Danh sách 23 net đã kiểm tra khớp 100\% bằng \texttt{check\_netlist.py}}\label{tab:netlist-day-du}\\
+  \toprule
+  \hangtieude \thead{Tên net} & \thead{Các chân linh kiện kết nối} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \hangtieude \thead{Tên net} & \thead{Các chân linh kiện kết nối} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \texttt{VDD} & \texttt{U1.11, U1.23, U1.39, U1.51, U1.52, C3.2, C4.1, C7.1, C8.1, C10.1, U2.2, U2.6, U2.8, C22.1, C23.1, R1.1, R2.1, BT1.1, J1.1} \\
+  \texttt{GND} & \texttt{U1.48, U1.53, U1.35, C1.1, C3.1, C4.2, C5.1, C6.1, C7.2, C8.2, C9.1, C10.2, C11.1, C12.1, L20.2, U2.1, U2.5, U2.7, C22.2, C23.2, D1.1, BT1.2, J1.5, X2.2, X2.4} \\
+  \texttt{DCC} & \texttt{U1.50, L1.1} \\
+  \texttt{DECD} & \texttt{U1.49, L1.2, C1.2, FB1.1} \\
+  \texttt{DECA} & \texttt{U1.47, U1.36, FB1.2, C12.2, C5.2} \\
+  \texttt{XC1} / \texttt{XC2} & \texttt{U1.37--X2.1} \quad/\quad \texttt{U1.38--X2.3} \\
+  \texttt{XL1} / \texttt{XL2} & \texttt{U1.1--X1.2} \quad/\quad \texttt{U1.2--X1.1} \\
+  \texttt{ANT} / \texttt{RF\_N1} & \texttt{U1.34--L2.1} \quad/\quad \texttt{L2.2, C6.2, L3.1} \\
+  \texttt{RF\_N2} / \texttt{RF\_50R} & \texttt{L3.2, C9.2, L4.1} \quad/\quad \texttt{L4.2, C11.2, C20.1} \\
+  \texttt{ANT\_MATCH} / \texttt{ANT\_FEED} & \texttt{C20.2, L20.1, L21.1} \quad/\quad \texttt{L21.2, ANT1.1} \\
+  \texttt{I2C\_SCL} / \texttt{I2C\_SDA} & \texttt{U1.42, U2.4, R1.2} \quad/\quad \texttt{U1.43, U2.3, R2.2} \\
+  \texttt{LED} / \texttt{LED\_A} & \texttt{U1.41, R3.1} \quad/\quad \texttt{R3.2, D1.2} \\
+  \texttt{SWDIO} / \texttt{SWDCLK} & \texttt{U1.27--J1.2} \quad/\quad \texttt{U1.28--J1.4} \\
+  \texttt{NRESET} / \texttt{SWO} & \texttt{U1.33--J1.3} \quad/\quad \texttt{U1.19--J1.6} \\
+\end{longtable}
+\rowcolors{1}{}{}
+}
+
+\section{Mã nguồn bộ giải trường tĩnh 2D CPWG}
+
+\begin{lstlisting}[language=Python, caption={Bộ giải trở kháng đường truyền CPWG (\texttt{Calc/cpwg\_fd\_solver.py})}]
+import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as spl
+from math import sqrt, pi, tanh
+from scipy.special import ellipk
+
+c0 = 299792458; e0 = 8.854e-12
+H = 76.4e-6; T = 35e-6; ER = 3.91; SM = 15.24e-6; ERSM = 3.8
+
+def KK(k):
+    return ellipk(k * k) / ellipk(1 - k * k)
+
+def analytic(W, G):
+    a = W / 2; b = W / 2 + G
+    k = a / b
+    k1 = tanh(pi * a / (2 * H)) / tanh(pi * b / (2 * H))
+    r = KK(k1) / KK(k)
+    eeff = (1 + ER * r) / (1 + r)
+    z = 60 * pi / sqrt(eeff) / (KK(k) + KK(k1))
+    return z, eeff
+
+def fd(W, G, mask=True, d=2.5e-6, side=0.8e-3, top=0.8e-3):
+    Lx = W + 2 * G + 2 * side
+    nx = int(round(Lx / d)); ny = int(round((H + T + top) / d))
+    x = (np.arange(nx) + .5) * d - Lx / 2; y = (np.arange(ny) + .5) * d
+    X, Y = np.meshgrid(x, y, indexing='ij')
+    def build(diel):
+        eps = np.ones((nx, ny))
+        if diel:
+            eps[Y < H] = ER
+            if mask:
+                cu = (Y >= H) & (Y < H + T) & ((abs(X) <= W / 2) | (abs(X) >= W / 2 + G))
+                eps[(Y >= H) & (Y < H + SM) & ~cu] = ERSM
+                eps[(Y >= H + T) & (Y < H + T + SM) &
+                    ((abs(X) <= W / 2 + SM) | (abs(X) >= W / 2 + G - SM))] = ERSM
+        fixed = np.zeros((nx, ny), bool); val = np.zeros((nx, ny))
+        cuT = (Y >= H) & (Y < H + T)
+        sig = cuT & (abs(X) <= W / 2); gnd = cuT & (abs(X) >= W / 2 + G)
+        fixed |= sig | gnd; val[sig] = 1
+        fixed[:, 0] = True
+        return eps, fixed, val
+    def cap(diel):
+        eps, fixed, val = build(diel)
+        N = nx * ny; idx = np.arange(N).reshape(nx, ny)
+        rows = []; cols = []; data = []; b = np.zeros(N); diag = np.zeros(N)
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            i0 = slice(max(0, -dx), nx - max(0, dx))
+            j0 = slice(max(0, -dy), ny - max(0, dy))
+            i1 = slice(i0.start + dx, i0.stop + dx)
+            j1 = slice(j0.start + dy, j0.stop + dy)
+            e = 2 * eps[i0, j0] * eps[i1, j1] / (eps[i0, j0] + eps[i1, j1])
+            p = idx[i0, j0].ravel(); q = idx[i1, j1].ravel(); ef = e.ravel()
+            diag += np.bincount(p, ef, N)
+            fq = fixed.ravel()[q]
+            rows.append(p[~fq]); cols.append(q[~fq]); data.append(-ef[~fq])
+            np.add.at(b, p[fq], ef[fq] * val.ravel()[q[fq]])
+        A = sp.csr_matrix((np.concatenate(data), (np.concatenate(rows), np.concatenate(cols))),
+                          shape=(N, N)) + sp.diags(diag)
+        free = ~fixed.ravel(); phi = val.ravel().copy()
+        phi[free] = spl.spsolve(A[free][:, free].tocsc(), b[free])
+        phi = phi.reshape(nx, ny)
+        ex = np.diff(phi, axis=0); ey = np.diff(phi, axis=1)
+        epx = 2 * eps[1:] * eps[:-1] / (eps[1:] + eps[:-1])
+        epy = 2 * eps[:, 1:] * eps[:, :-1] / (eps[:, 1:] + eps[:, :-1])
+        return e0 * ((epx * ex ** 2).sum() + (epy * ey ** 2).sum())
+    C = cap(True); C0 = cap(False)
+    return 1 / (c0 * sqrt(C * C0)), C / C0
+\end{lstlisting}

@@ -1,0 +1,111 @@
+% ==============================================================================
+% CHƯƠNG 1: MỞ ĐẦU
+% ==============================================================================
+\chapter{Mở đầu}
+\label{chap:mo-dau}
+
+\section{Lý do chọn đề tài}
+\label{sec:ly-do}
+
+Trong các hệ thống Internet vạn vật (IoT) và tự động hóa tòa nhà, nhu cầu giám sát các thông số
+vi khí hậu như nhiệt độ, độ ẩm tương đối và áp suất khí quyển tại nhiều điểm phân tán ngày
+càng phổ biến. Các nút cảm biến hiện đại thường hướng đến dạng mô-đun độc lập, kích thước nhỏ
+gọn, không đi dây nguồn và có thể hoạt động liên tục hàng năm chỉ với một viên pin cúc áo.
+Chuẩn \thuatngu{Bluetooth năng lượng thấp}[Bluetooth Low Energy -- BLE] ở băng tần 2,4~GHz
+là lựa chọn phù hợp nhờ hỗ trợ cơ chế phát quảng bá (\textit{advertising}) không cần duy trì
+kết nối liên tục, cho phép đồng bộ dữ liệu trực tiếp với điện thoại hoặc bộ thu trung tâm
+với mức tiêu thụ năng lượng rất thấp.
+
+Tuy nhiên, việc thiết kế một mạch cảm biến BLE chạy pin cúc áo CR2032 trên diện tích hạn chế
+($25 \times 35\text{ mm}$) đặt ra đồng thời bốn thách thức kỹ thuật gắn liền với thực tế sản xuất:
+\begin{enumerate}
+  \item \textbf{Siêu tiết kiệm năng lượng:} Pin cúc áo CR2032 chỉ có dung lượng khoảng
+        220--240~mAh và nội trở lớn (10--30~$\Omega$ khi mới, tăng dần khi cạn). Để thiết bị
+        vận hành nhiều tháng đến hàng năm, dòng tiêu thụ trung bình phải ở mức vài chục $\mu\text{A}$
+        trở xuống, không dùng mạch ổn áp tuyến tính gây sụt áp hoặc tiêu hao tĩnh lớn, đồng thời
+        phải quản lý tốt dòng đỉnh khi phát RF.
+  \item \textbf{Độ toàn vẹn tín hiệu cao tần (RF) trên bo mạch nhỏ:} Ở tần số 2,45~GHz, kích
+        thước mặt phẳng đất (GND) nhỏ và linh kiện bố trí dày dễ làm lệch tần cộng hưởng anten
+        (\textit{detuning}). Đường truyền RF dài hơn $\lambda/10$ bắt buộc phải kiểm soát trở
+        kháng đặc tính 50~$\Omega$, có mạng phối hợp trở kháng (matching), vùng cấm đồng
+        (\textit{keep-out}) và kỹ thuật khâu via (\textit{via stitching}) đúng quy chuẩn.
+  \item \textbf{Độ chính xác phép đo nhiệt độ:} Cảm biến môi trường đo nhiệt độ của chính thân
+        chip, nên rất dễ bị sai số dương do nhiệt tỏa ra từ vi điều khiển khi phát sóng hoặc từ
+        cuộn cảm bộ chuyển đổi DC/DC.
+  \item \textbf{Khả năng chế tạo và nạp/gỡ lỗi thực tế:} Thiết kế phải tuân thủ năng lực gia
+        công 4 lớp và lắp ráp linh kiện dán mặt (kể cả gói QFN52 bước 0,4~mm và thụ động 0201)
+        tại nhà sản xuất phổ biến như JLCPCB/LCSC, đồng thời tích hợp cổng nạp SWD nhỏ gọn
+        không tốn diện tích chân cắm.
+\end{enumerate}
+
+Đề tài này thực hiện thiết kế hoàn chỉnh phần cứng cho \nhanmanh{module cảm biến môi trường
+BLE sử dụng SoC Nordic nRF54L15-QGAA và cảm biến Bosch BME280}, giải quyết đồng bộ từ khâu
+phân tích kiến trúc, chọn linh kiện, tính toán trở kháng đường truyền RF và ngân sách năng lượng
+cho đến vẽ sơ đồ nguyên lý, bố trí mạch in PCB 4 lớp và xuất bộ hồ sơ chế tạo.
+
+\section{Mục tiêu báo cáo}
+\label{sec:muc-tieu}
+
+Báo cáo hướng tới các mục tiêu cụ thể sau:
+\begin{itemize}
+  \item \textbf{Mục tiêu 1:} Phân tích yêu cầu bài toán, lựa chọn linh kiện phù hợp và thiết kế
+        kiến trúc hệ thống tối ưu cho nguồn pin CR2032 không dùng mạch ổn áp ngoài. \\
+  \item \textbf{Mục tiêu 2:} Thực hiện các tính toán định lượng làm cơ sở thiết kế, bao gồm
+        tính kích thước đường truyền \thuatngu{CPWG 50~$\Omega$}[Coplanar Waveguide with Ground]
+        trên stack-up 4 lớp \texttt{JLC04161H-1080} và ước tính ngân sách năng lượng, tuổi thọ pin. \\
+  \item \textbf{Mục tiêu 3:} Hoàn thiện sơ đồ nguyên lý 3 trang, kiểm tra nhất quán netlist
+        100\% và bố trí mạch in PCB 4 lớp ($25 \times 35\text{ mm}$) kế thừa khối RF tham chiếu
+        của Nordic, đạt 0~lỗi kiểm tra quy tắc thiết kế (DRC) về hình học/kết nối. \\
+  \item \textbf{Mục tiêu 4:} Xuất đầy đủ bộ tệp sản xuất (Gerber RS-274X, Excellon Drill,
+        Pick \& Place) sẵn sàng cho gia công mạch in 4 lớp và đánh giá trung thực các điểm
+        cần kiểm chứng thực nghiệm tiếp theo.
+\end{itemize}
+
+\section{Phạm vi và phương pháp}
+\label{sec:pham-vi}
+
+\textbf{Phạm vi thực hiện:} Thiết kế phần cứng cho một module cảm biến môi trường BLE hoàn chỉnh
+chạy pin CR2032, gồm 32 linh kiện (trong đó 31 linh kiện lắp ráp thực tế và 1 footprint debug
+Tag-Connect không gắn linh kiện -- DNP), kích thước bo $25 \times 35\text{ mm}$, cấu trúc
+4 lớp dày $1,6\text{ mm}$ theo chuẩn \texttt{JLC04161H-1080} của JLCPCB.
+
+\textbf{Phương pháp thực hiện:}
+\begin{itemize}
+  \item Tham khảo trực tiếp các tài liệu chính hãng: \texttt{nRF54L15\_qgaa\_4L\_config1}
+        (Nordic Semiconductor), datasheet \texttt{BME280} (Bosch), tài liệu gắn anten chip
+        \texttt{2450AT18A100} (Johanson Technology) và file stack-up \texttt{.stackupx} của JLCPCB.
+  \item Kết hợp công thức giải tích conformal mapping (Wadell), bộ giải trường tĩnh 2D sai phân
+        hữu hạn (\texttt{Calc/cpwg\_fd\_solver.py}) và đối chiếu phần mềm Saturn PCB Toolkit v8.48
+        để xác định bề rộng/khe hở đường truyền RF 50~$\Omega$.
+  \item Hiện thực sơ đồ nguyên lý và PCB trên \textbf{KiCad} (sinh và kiểm tra tái lập qua
+        các kịch bản Python trong \texttt{Hardware/KiCad/tools/}, xuất Gerber từ KiCad~7/10;
+        tài liệu hướng dẫn trong kho lưu trữ cũng ghi nhận cách chuyển sang Altium Designer
+        khi cần).
+\end{itemize}
+
+\begin{luuy}[Giới hạn phạm vi]
+  Trong khuôn khổ môn học, báo cáo \quantrong{không} bao gồm các hạng mục sau: \\
+  (1)~chưa đặt gia
+  công mạch in thật tại JLCPCB nên chưa có số liệu đo hệ số phản xạ $S_{11}$ bằng máy phân
+  tích mạng VNA để tinh chỉnh mạng matching anten \texttt{C20/L20/L21} \\
+  (2)~chưa lập trình firmware hoàn chỉnh và chưa đo dòng tiêu thụ thực nghiệm (ước tính tuổi thọ pin dựa trên
+  thông số datasheet và giả định điện tích mỗi sự kiện quảng bá)
+\end{luuy}
+
+\section{Bố cục báo cáo}
+\label{sec:bo-cuc}
+
+Ngoài phần mở đầu, báo cáo được tổ chức thành các chương sau:
+\begin{itemize}
+  \item \Chuong{chap:co-so}: trình bày cơ sở lý thuyết về kiến trúc năng lượng thấp BLE, cấp
+        nguồn DC/DC nội, dao động thạch anh dùng tụ tải nội, lý thuyết đường truyền CPWG
+        50~$\Omega$, phối hợp trở kháng anten và mô hình tính toán ngân sách năng lượng.
+  \item \Chuong{chap:phuong-phap}: trình bày sơ đồ khối, cơ sở lựa chọn từng linh kiện, bảng
+        gán chân \texttt{nRF54L15-QGAA}, quy trình thiết kế sơ đồ nguyên lý 3 trang, cấu trúc
+        stack-up 4 lớp và các quy tắc bố trí PCB.
+  \item \Chuong{chap:ket-qua}: tổng hợp kết quả tính toán CPWG, ước tính thời lượng pin, kết
+        quả kiểm tra netlist, hình ảnh và thông số bố trí PCB 4 lớp, báo cáo DRC và bộ tệp
+        sản xuất Gerber/Drill/CPL, kèm thảo luận ưu điểm và hạn chế.
+  \item \Chuong{chap:ket-luan}: tổng kết các kết quả đạt được và đề xuất hướng hoàn thiện,
+        kiểm chứng thực nghiệm tiếp theo.
+\end{itemize}

@@ -1,0 +1,211 @@
+% ==============================================================================
+% CHƯƠNG 4: KẾT QUẢ VÀ THẢO LUẬN
+% ==============================================================================
+\chapter{Kết quả và thảo luận}
+\label{chap:ket-qua}
+
+\section{Kết quả tính toán định lượng}
+\label{sec:dinh-luong}
+
+Ba kết quả định lượng cốt lõi của quá trình thiết kế và kiểm chứng phần cứng được làm nổi bật
+trong các ô chỉ số dưới đây:
+
+\begin{hangchiso}[3]
+  \ChiSo{50~$\Omega$}{CPWG với $W = 0,12\text{ mm}$, $G = 0,15\text{ mm}$ (có mask)}
+  \ChiSo[xanhla]{1,4--2,4 năm}{tuổi thọ pin CR2032 ước tính (chu kỳ 1--2~s)}
+  \ChiSo{0 lỗi}{vi phạm hình học DRC và 100\% khớp netlist}
+\end{hangchiso}
+
+\subsection{Kết quả tính toán đường truyền CPWG \texorpdfstring{50~$\Omega$}{50 Ohm}}
+
+\Bang{tab:cpwg-ket-qua} tổng hợp kết quả tính trở kháng đặc tính $Z_0$ theo các kích thước
+$W$, $G$ trên stack-up \texttt{JLC04161H-1080} ($H = 76,4\ \mu\text{m}$, $\varepsilon_r = 3,91$,
+đồng $t = 35\ \mu\text{m}$, solder mask $15,24\ \mu\text{m}$ với $\varepsilon_{\text{sm}} = 3,8$
+tại $2,45\text{ GHz}$). Kết quả cho thấy tại cấu hình được chọn (\textbf{$W = 0,12\text{ mm}$,
+$G = 0,15\text{ mm}$}):
+\begin{itemize}
+  \item Công thức giải tích $t = 0$ cho $60,036\ \Omega$, trùng khớp hoàn toàn với kết quả
+        \textbf{60,04~$\Omega$} của phần mềm Saturn PCB Toolkit v8.48 (vì Saturn trong chế độ
+        \textit{Coplanar Wave} bỏ qua độ dày đồng và solder mask khi lớp điện môi quá mỏng).
+  \item Khi xét đầy đủ độ dày đồng thành phẩm $35\ \mu\text{m}$ ($t/H \approx 0,46$) và lớp
+        phủ solder mask bằng bộ giải 2D sai phân hữu hạn \texttt{cpwg\_fd\_solver.py}, giá trị
+        trở kháng ở lưới mặc định $2,5\ \mu\text{m}$ là $51,8\ \Omega$ ($\varepsilon_{\text{eff}}
+        = 2,77$), và khi làm mịn lưới ($0,8\text{--}2,5\ \mu\text{m}$, sai số hội tụ khoảng
+        $\pm 1,5\ \Omega$) đạt \textbf{$\approx 49\text{--}50\ \Omega$} ($\varepsilon_{\text{eff}}
+        \approx 2,8$).
+  \item Việc chọn $G = 0,15\text{ mm}$ lớn hơn $2H$ giúp $Z_0$ ít nhạy với sai số khắc mạch
+        và giữ khoảng trống lớn hơn đáng kể so với giới hạn tối thiểu $0,09\text{--}0,10\text{ mm}$
+        của JLCPCB.
+\end{itemize}
+
+{\small
+\begin{bangbieu}{So sánh trở kháng đặc tính $Z_0$ của CPWG theo cấu hình hình học và phương pháp tính}{tab:cpwg-ket-qua}{C{1.1cm} C{1.1cm} C{2.6cm} C{3.1cm} C{3.0cm} Y}
+  \hangtieude \thead{$W$\\(mm)} & \thead{$G$\\(mm)} & \thead{Giải tích\\($t = 0$,\\no mask)} & \thead{FD 2D\\($d = 2,5\ \mu\text{m}$)\\no / có mask} & \thead{FD 2D\\lưới mịn\\no / có mask} & \thead{$\varepsilon_{\text{eff}}$\\(có mask)} \\
+  \midrule
+  0,11 & 0,15 & 63,0~$\Omega$ & 57,0~$\Omega$ / 53,9~$\Omega$ & $\approx 55\ \Omega$ / $\approx 52\ \Omega$ & 2,76 \\
+  \onoibat \textbf{0,12} & \onoibat \textbf{0,15} & \onoibat 60,04~$\Omega$ & \onoibat 54,7~$\Omega$ / 51,8~$\Omega$ & \otot $\approx 53\ \Omega$ / \textbf{$\approx 49\text{--}50\ \Omega$} & \onoibat 2,77--2,80 \\
+  0,12 & 0,10 & 58,3~$\Omega$ & 52,7~$\Omega$ / 49,6~$\Omega$ & $\approx 51\ \Omega$ / $\approx 48\ \Omega$ & 2,70 \\
+  0,13 & 0,15 & 57,4~$\Omega$ & 52,5~$\Omega$ / 49,9~$\Omega$ & -- & 2,79 \\
+  0,13 & 0,10 & 55,7~$\Omega$ & -- & 50,6~$\Omega$ / 47,8~$\Omega$ & -- \\
+\end{bangbieu}
+}
+\nguonbang{Tổng hợp từ \texttt{Calc/CPWG\_50ohm.md} và kết quả chạy \texttt{Calc/cpwg\_fd\_solver.py}.}
+
+\Bang{tab:copper-thickness} minh họa thêm ảnh hưởng của độ dày đồng $t$ đến $Z_0$ tại
+$W = 0,12\text{ mm}$, $G = 0,15\text{ mm}$ (khi chưa phủ solder mask). Khi $t$ tăng từ
+$0\ \mu\text{m}$ lên $35\ \mu\text{m}$ (đồng thành phẩm ngoài 1~oz của JLCPCB), $Z_0$ giảm
+gần $6,7\ \Omega$, cộng thêm khoảng $-3\ \Omega$ từ lớp solder mask đưa trở kháng về đúng
+vùng $50\ \Omega$.
+
+\begin{bangsoc}{Ảnh hưởng của độ dày đồng $t$ tới $Z_0$ (không mask, $W = 0,12\text{ mm}$, $G = 0,15\text{ mm}$)}{tab:copper-thickness}{L{4.8cm} C{3.5cm} Y}
+  \hangtieude \thead{Độ dày đồng $t$} & \thead{$Z_0$ (bộ giải 2D,\\no mask)} & \thead{Ghi chú đối chiếu} \\
+  \midrule
+  $\approx 0\ \mu\text{m}$ ($1\ \mu\text{m}$ trong mô phỏng) & $59,8\ \Omega$ & Tương đương mô hình Saturn PCB ($60,04\ \Omega$) \\
+  $18\ \mu\text{m}$ & $55,6\ \Omega$ & Đồng lá nền 0,5~oz trước mạ \\
+  \otot $35\ \mu\text{m}$ (JLCPCB outer 1~oz thành phẩm) & \otot $53,1\ \Omega$ & Cộng thêm solder mask ($\approx -3\ \Omega$) $\rightarrow \approx 50\ \Omega$ \\
+  $53\ \mu\text{m}$ & $50,8\ \Omega$ & Trường hợp cộng dồn lớp mạ (không áp dụng tại JLC) \\
+\end{bangsoc}
+
+\subsection{Ngân sách năng lượng và ước tính tuổi thọ pin}
+
+Tổng hợp ngân sách năng lượng theo thông số datasheet và ước tính quảng bá được trình bày
+trong \Bang{tab:nang-luong}. Với chu kỳ đo cảm biến 1~lần/phút, dòng trung bình của
+\texttt{BME280} chỉ là $0,16\ \mu\text{A}$ và không có dòng rò trên điện trở kéo lên
+I\textsuperscript{2}C khi bus rảnh. Do đó, tốc độ phát quảng bá BLE là thông số điều chỉnh
+chính: giảm tần suất quảng bá từ $1\text{ s}$ xuống $2\text{ s}$ giúp tăng tuổi thọ ước tính
+từ $1,4\text{ năm}$ lên $2,4\text{ năm}$.
+
+\begin{bangsoc}{Ước tính ngân sách năng lượng và tuổi thọ pin CR2032}{tab:nang-luong}{L{5.6cm} C{2.8cm} Y}
+  \hangtieude \thead{Thành phần / Kịch bản} & \thead{Giá trị} & \thead{Nguồn / Cơ sở tính} \\
+  \midrule
+  Dòng ngủ \texttt{nRF54L15} (System ON IDLE) & $2,9\ \mu\text{A}$ & Datasheet \texttt{nRF54L15} (GRTC + XOSC, 256~KB RAM) \\
+  Cảm biến \texttt{BME280} (1~lần/phút) & $0,16\ \mu\text{A}$ & Datasheet \texttt{BME280}, mục 3.5.1, bảng~7 \\
+  Dòng rò pull-up I\textsuperscript{2}C khi nghỉ & $\approx 0\ \mu\text{A}$ & Hai dây SCL/SDA ở mức cao khi bus rảnh \\
+  Điện tích mỗi lần quảng bá (3~kênh, 0~dBm) & $\approx 15\ \mu\text{C}$ & Giả định ước lượng (cần kiểm chứng Online Power Profiler) \\
+  Dung lượng pin CR2032 & $\approx 225\text{ mAh}$ & Giá trị điển hình theo datasheet pin (220--240~mAh) \\
+  \otot Tổng dòng TB / Tuổi thọ (quảng bá mỗi 1~s) & \otot $18\ \mu\text{A}$ / $1,4\text{ năm}$ & $2,9 + 0,16 + 15/1 \approx 18,06\ \mu\text{A}$ ($\approx 12\,500\text{ giờ}$) \\
+  \otot Tổng dòng TB / Tuổi thọ (quảng bá mỗi 2~s) & \otot $10,6\ \mu\text{A}$ / $2,4\text{ năm}$ & $2,9 + 0,16 + 15/2 \approx 10,56\ \mu\text{A}$ ($\approx 21\,200\text{ giờ}$) \\
+\end{bangsoc}
+
+\section{Kết quả sơ đồ nguyên lý và PCB 4 lớp}
+\label{sec:ket-qua-pcb}
+
+\subsection{Kết quả sơ đồ nguyên lý, ERC và kiểm tra netlist}
+
+Toàn bộ sơ đồ nguyên lý 3 trang con đã được xuất sang bản PDF 4~trang tại
+\path{Hardware/KiCad/BLE_EnvSensor_schematic.pdf}. Kết quả kiểm tra điện học trên KiCad
+(\path{Hardware/KiCad/Resume/ERC.rpt}) và đối chiếu netlist tự động (\path{check_netlist.py})
+xác nhận:
+\begin{itemize}
+  \item \textbf{Kết quả ERC (\texttt{ERC.rpt}):} \textbf{0 Errors, 0 Warnings} trên toàn bộ
+        4 trang (\texttt{/}, \texttt{/MCU\_RF/}, \texttt{/Sensor/}, \texttt{/Power\_Debug/}).
+  \item \textbf{Đầy đủ 32 linh kiện} khớp thiết kế, gồm \texttt{U1}, \texttt{U2},
+        \texttt{X1}, \texttt{X2}, \texttt{L1--L4}, \texttt{L20}, \texttt{L21}, \texttt{FB1},
+        \texttt{C1}, \texttt{C3--C12}, \texttt{C20}, \texttt{C22}, \texttt{C23}, \texttt{R1--R3},
+        \texttt{D1}, \texttt{ANT1}, \texttt{BT1} và \texttt{J1} (DNP).
+  \item Toàn bộ \textbf{23 net dự kiến} (theo \texttt{SCHEMATIC\_WIRING.md}) khớp \textbf{100\%}
+        từng cặp chân kết nối (\texttt{NETLIST OK}), 29 chân GPIO không dùng được gắn dấu
+        no-connect hợp lệ.
+\end{itemize}
+
+\subsection{Kết quả bố trí PCB 4 lớp và kiểm tra DRC}
+
+\Bang{tab:pcb-specs} tổng hợp các thông số thực tế đo/trích xuất từ bản mạch
+\path{BLE_EnvSensor.kicad_pcb} sau khi đổ vùng đồng và chạy \path{finish_pcb.py}.
+\Hinh{fig:pcb-outer} và \Hinh{fig:pcb-inner} trình bày ảnh kết xuất 4 lớp đồng thực tế
+của mạch in.
+
+\begin{bangbieu}{Thông số thực tế của bản mạch PCB 4 lớp đã hoàn thiện}{tab:pcb-specs}{L{5.0cm} Y}
+  \hangtieude \thead{Thông số} & \thead{Giá trị thực tế trong \texttt{BLE\_EnvSensor.kicad\_pcb}} \\
+  \midrule
+  Kích thước mạch / độ dày & $25,0 \times 35,0\text{ mm}$ bo góc $R = 1\text{ mm}$ ($25,1 \times 35,1\text{ mm}$ trong \texttt{.gbrjob}); dày $1,6\text{ mm}$ \\
+  Số lớp và cấu trúc & 4 lớp (\texttt{F.Cu}, \texttt{In1.Cu = GND}, \texttt{In2.Cu = VDD}, \texttt{B.Cu}), chuẩn \texttt{JLC04161H-1080} \\
+  Tổng số phần tử trên mạch & 32 footprint, 232 đoạn đường dẫn (\textit{segment}), 191 via, 16 vùng polygon/keep-out \\
+  Chiều dài đoạn đường \texttt{RF\_50R} & $\approx 10,79\text{ mm}$ (lớn hơn $\lambda/10 \approx 7,3\text{ mm}$, xác nhận bắt buộc kiểm soát 50~$\Omega$) \\
+  Đường kính via & $0,45 / 0,20\text{ mm}$ (via mới tạo) và $0,25\text{ mm}$ (via khối Nordic tham chiếu) \\
+  Lỗ khoan không mạ (NPTH) & 3 lỗ định vị $\varnothing\, 0,991\text{ mm}$ cho \texttt{J1} (\texttt{TC2030-NL}); 2 rãnh $1,30\text{ mm}$ cho chốt đế pin \texttt{BT1} \\
+  Kết quả DRC (\texttt{DRC.rpt}) & \otot \textbf{0} lỗi clearance, track, via, silkscreen, cạnh bo; 1 lỗi thiếu nối \texttt{C9.1}--\texttt{GND} trên KiCad~10 đã bổ sung đoạn nối; còn 9 cảnh báo \texttt{lib\_footprint\_mismatch} \\
+\end{bangbieu}
+
+\haihinh{pcb_top.png}{Lớp \texttt{F.Cu} (linh kiện, đường RF CPWG, phủ GND, lụa)}{fig:pcb-top}
+        {pcb_bottom.png}{Lớp \texttt{B.Cu} (đế pin CR2032, chuyển lớp phụ, phủ GND)}{fig:pcb-bot}
+        {Ảnh xem trước hai lớp ngoài của mạch in PCB hoàn thiện}{fig:pcb-outer}
+
+\haihinh{pcb_in1_gnd.png}{Lớp \texttt{In1.Cu}: mặt phẳng \texttt{GND} liền mạch và vùng trống keep-out}{fig:pcb-in1}
+        {pcb_in2_vdd.png}{Lớp \texttt{In2.Cu}: mặt phẳng nguồn \texttt{VDD} nối từ cực dương CR2032}{fig:pcb-in2}
+        {Ảnh xem trước hai lớp đồng bên trong của mạch in PCB}{fig:pcb-inner}
+
+Quan sát \Hinh{fig:pcb-outer} và \Hinh{fig:pcb-inner} cho thấy các nguyên tắc thiết kế cao tần
+và nhiệt đã được hiện thực đầy đủ: vùng keep-out góc trên bên phải trống hoàn toàn ở cả 4 lớp;
+mặt phẳng \texttt{In1.Cu} dưới đường \texttt{RF\_50R} hoàn toàn liền mạch và chỉ mở các vùng
+anti-pad cần thiết (bao gồm vùng trống cho chân via tụ \texttt{C9}); hàng via khâu chạy đều
+hai bên đường RF, quanh mép vùng anten và dọc viền bo; cảm biến \texttt{BME280} nằm cách
+biệt tại mép trái, đối diện vùng anten và lệch hẳn khỏi khối xử lý trung tâm. Trên mặt đáy
+(\Hinh{fig:pcb-bot-silk}), các ký hiệu cực tính \texttt{+} / \texttt{-} và nhãn \texttt{CR2032}
+đã được căn chỉnh tránh hai rãnh chốt định vị.
+
+\chenhinh[0.42\linewidth]{pcb_bottom_silk.png}{Lớp lụa mặt đáy (\texttt{B.SilkS}) và các pad đế pin \texttt{BT1} trên \texttt{B.Cu}}{fig:pcb-bot-silk}
+
+Khi chạy DRC trực tiếp trên KiCad~10 (\path{Hardware/KiCad/Resume/DRC.rpt}), mạch đạt
+0~lỗi về khoảng cách điện, bề rộng đường mạch, via, lụa in và cạnh bo; có 1~lỗi
+\texttt{unconnected\_items} giữa pad~1 (\texttt{GND}) của tụ \texttt{C9} trên \texttt{F.Cu}
+và via \texttt{GND} kế bên (do vùng đổ đồng \texttt{F.Cu} bị tách khỏi \texttt{C9} theo quy
+tắc Nordic nhưng thiếu đoạn track cầu nối trên \texttt{F.Cu}) -- lỗi này đã được khắc phục
+bằng cách thêm đoạn nối \texttt{GND} rộng $0,25\text{ mm}$ từ pad~1 \texttt{C9} tới via.
+9~cảnh báo mức \textit{warning} dạng \texttt{lib\_footprint\_mismatch} (ở \texttt{R1--R3},
+\texttt{D1}, \texttt{C20}, \texttt{C22}, \texttt{C23}, \texttt{L20}, \texttt{L21}) chỉ phản
+ánh khác biệt siêu dữ liệu giữa footprint nhúng trong bo (sinh ở KiCad~7) và thư viện chuẩn
+của KiCad~10, không ảnh hưởng hình học hay kết nối điện.
+
+\subsection{Hồ sơ chế tạo đã xuất}
+
+Từ bản thiết kế PCB đã kiểm tra DRC, bộ tệp sản xuất chuẩn cho JLCPCB đã được xuất đầy đủ
+trong thư mục \texttt{Hardware/KiCad/fab/}:
+\begin{itemize}
+  \item \textbf{Gói Gerber + Drill (\path{BLE_EnvSensor_gerber_JLC.zip}):} Gồm 11 tệp Gerber
+        RS-274X (\texttt{F\_Cu.gtl}, \texttt{In1\_Cu.g2}, \texttt{In2\_Cu.g3}, \texttt{B\_Cu.gbl},
+        \texttt{Top/Bottom Solder}, \texttt{Top/Bottom Paste}, \texttt{Top/Bottom Overlay},
+        \texttt{Edge\_Cuts.gm1}), 2 tệp khoan Excellon tách riêng lỗ mạ (\texttt{PTH.drl}) và
+        lỗ không mạ (\texttt{NPTH.drl}), 2 bản đồ khoan và tệp mô tả \path{BLE_EnvSensor-job.gbrjob}.
+  \item \textbf{Tệp vị trí gắp đặt (\path{BLE_EnvSensor-pos.csv}):} Chứa tọa độ tâm, góc
+        xoay và mặt lắp đặt (TOP/BOTTOM) của \textbf{31 linh kiện lắp ráp} (loại trừ đúng
+        \texttt{J1} là pad DNP; 30 linh kiện mặt TOP và 1 đế pin \texttt{BT1} mặt BOTTOM).
+\end{itemize}
+
+\section{So sánh và thảo luận}
+\label{sec:thao-luan}
+
+\SoSanh{Điểm mạnh đạt được}{
+  \begin{dsdung}
+    \item Kế thừa nguyên vẹn cụm RF, DC/DC và thạch anh từ layout tham chiếu Nordic QFN52, giảm tối đa rủi ro sai sót cao tần.
+    \item Trở kháng CPWG 50~$\Omega$ được kiểm chứng đa phương pháp (giải tích, FD 2D xét đồng $35\ \mu\text{m}$ + mask, đối chiếu Saturn PCB).
+    \item Kiến trúc nguồn đơn không LDO/diode giúp giữ dòng ngủ nền cực thấp và tiết kiệm diện tích.
+    \item Quy trình thiết kế và kiểm tra netlist/DRC/Gerber tự động bằng Python giúp tái lập chính xác và nhất quán 100\%.
+  \end{dsdung}}
+{Hạn chế và các bước còn mở}{
+  \begin{dssai}
+    \item Cần chạy lại DRC trên KiCad~10 để xác nhận 0~lỗi sau khi nối \texttt{C9.1} và xuất lại Gerber mới nhất; chưa kiểm tra 3D Viewer (chưa có model 3D riêng cho đế pin \texttt{BS-CR2032-8}).
+    \item Chưa gia công mạch thật nên chưa đo $S_{11}$ bằng VNA để tinh chỉnh \texttt{C20/L20/L21}, và chưa đo dòng thực nghiệm.
+    \item Chưa chốt BOM sản xuất riêng (bổ sung mã LCSC còn thiếu, sửa nhãn \texttt{L21}) và đồng bộ sang \texttt{Output/}; chưa đối chiếu lại trên JLCPCB Impedance Calculator.
+  \end{dssai}}
+
+\Bang{tab:so-sanh-phuong-an} tổng hợp các đánh đổi kỹ thuật đã thực hiện trong thiết kế để lý
+giải vì sao chọn cấu hình hiện tại thay cho các phương án thay thế phổ biến.
+
+\begin{bangsoc}{Tổng hợp các quyết định đánh đổi kỹ thuật của đề tài}{tab:so-sanh-phuong-an}{L{3.2cm} L{4.2cm} Y}
+  \hangtieude \thead{Hạng mục} & \thead{Phương án đã chọn} & \thead{Lý do đánh đổi so với phương án khác} \\
+  \midrule
+  Số lớp PCB & 4 lớp \texttt{JLC04161H-1080} & Bo 2 lớp $1,6\text{ mm}$ không thỏa prepreg $\le 100\ \mu\text{m}$ và đường 50~$\Omega$ rộng $\approx 3\text{ mm}$, không nối được vào QFN bước $0,4\text{ mm}$. \\
+  Cấp nguồn & Pin CR2032 nối thẳng + DC/DC nội & Bỏ LDO ngoài để tránh dòng tĩnh $0,5\text{--}5\ \mu\text{A}$ và sụt áp khi pin yếu xuống $2,0\text{ V}$. \\
+  Gói linh kiện & QFN52 + 0201 (RF) + 0402 (ngoài RF) & Tránh gói CSP cần via-in-pad đắt tiền; giữ 0201 theo layout Nordic và dùng 0402 ở ngoại vi để dễ tinh chỉnh tay. \\
+  Anten & Chip gốm 1206 + mạng chữ~T chỉnh được & Tiết kiệm diện tích hơn anten mạch in trên bo $25 \times 35\text{ mm}$, chấp nhận phải hiệu chỉnh matching bằng VNA khi đo thực tế. \\
+\end{bangsoc}
+
+\begin{canhbao}[Lưu ý thận trọng trước khi đặt sản xuất]
+  Kết quả ``0~lỗi DRC'' từ môi trường dòng lệnh \quantrong{không} thay thế hoàn toàn bước kiểm
+  tra trực quan cuối cùng. Trước khi gửi tệp lên JLCPCB, cần mở mạch trên KiCad~9/10 để chạy
+  ERC, nhấn F8 đối chiếu đồng bộ schematic--PCB, kiểm tra cực tính đế pin \texttt{BT1} theo
+  bản vẽ EasyEDA của mã \texttt{C7498149}, kiểm tra lại $W = 0,12\text{ mm}$ trên JLCPCB
+  Impedance Calculator và xem trước góc xoay linh kiện (chấm chân~1 của \texttt{U1},
+  \texttt{U2}, \texttt{X2}, \texttt{D1}, \texttt{ANT1}) trên trình duyệt lắp ráp của JLCPCB.
+\end{canhbao}

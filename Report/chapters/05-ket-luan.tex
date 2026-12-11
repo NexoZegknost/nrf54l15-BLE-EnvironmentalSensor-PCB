@@ -1,0 +1,37 @@
+% ==============================================================================
+% CHƯƠNG 5: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+% ==============================================================================
+\chapter{Kết luận}
+\label{chap:ket-luan}
+
+Đề tài đã hoàn thiện thiết kế phần cứng (sơ đồ nguyên lý và PCB 4 lớp $25 \times 35\text{ mm}$)
+cho module cảm biến môi trường BLE dùng \texttt{nRF54L15-QGAA} và \texttt{BME280} chạy pin
+CR2032.
+
+\begin{ketqua}[Kết luận chính]
+  \begin{enumerate}
+    \item \textbf{Kiến trúc nguồn và cảm biến:} Nguồn đơn trực tiếp từ CR2032 kết hợp DC/DC
+          nội, bỏ tụ tải ngoài nhờ \texttt{INTCAP} và dùng \texttt{BME280} ở chế độ
+          \textit{forced mode}; tuổi thọ pin ước tính $1,4\text{--}2,4\text{ năm}$ (quảng bá
+          1--2~s).
+    \item \textbf{Đường truyền CPWG 50~$\Omega$:} Bộ giải trường tĩnh 2D xét đồng $35\ \mu\text{m}$
+          và solder mask trên \texttt{JLC04161H-1080} xác định $W = 0,12\text{ mm}$,
+          $G = 0,15\text{ mm}$ đạt $Z_0 \approx 50\ \Omega$.
+    \item \textbf{Hồ sơ KiCad và sản xuất:} Sơ đồ nguyên lý 3~trang đạt 0~Errors / 0~Warnings
+          ERC và khớp 100\% netlist (32 linh kiện, 23 net); PCB 4 lớp đã khắc phục lỗi thiếu
+          đoạn nối \texttt{C9.1}--\texttt{GND} và đã có bộ tệp Gerber, Drill, Pick \& Place.
+  \end{enumerate}
+\end{ketqua}
+
+\section*{Hướng kiểm chứng tiếp theo}
+
+\begin{itemize}
+  \item Chạy lại DRC trên KiCad~10 để xác nhận 0~Errors và xuất lại Gerber sau khi sửa
+        \texttt{C9}, kiểm tra 3D Viewer (đặc biệt đế pin \texttt{BS-CR2032-8}), chốt BOM sản
+        xuất và đồng bộ các tệp vào thư mục \texttt{Output/}.
+  \item Xác nhận bề rộng $W = 0,12\text{ mm}$ trên JLCPCB Impedance Calculator trước khi đặt
+        mạch; sau khi gia công, đo $S_{11}$ bằng VNA để tinh chỉnh \texttt{C20/L20/L21}.
+  \item Phát triển firmware Zephyr/nRF Connect SDK và đo dòng thực tế (PPK2); có thể bổ sung
+        tụ 47--100~$\mu\text{F}$ cạnh đế pin và rãnh cách nhiệt quanh \texttt{BME280} ở phiên
+        bản kế tiếp.
+\end{itemize}
