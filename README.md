@@ -28,15 +28,11 @@ Report/     Project report
 Slides/     Presentation slides
 ```
 
-Missing datasheets can be fetched with `Docs/download_datasheets.ps1` (Windows PowerShell).
-
 ## Status
 
 - [x] Component selection and pin assignment
 - [x] 50 Ω CPWG dimensions
 - [x] Schematic
 - [x] PCB layout
-- [ ] Manufacturing outputs
-- [ ] Report and slides
-
-Deadline: 12 Dec 2026.
+- [x] Manufacturing outputs
+- [x] Report and slides
